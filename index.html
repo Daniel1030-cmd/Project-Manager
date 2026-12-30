@@ -1129,7 +1129,8 @@ img,svg{-webkit-user-drag:none;user-drag:none;pointer-events:auto;}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
 import {
   getFirestore, collection, addDoc, updateDoc,
-  doc, onSnapshot, serverTimestamp, setDoc, deleteDoc
+  doc, onSnapshot, serverTimestamp, setDoc, deleteDoc,
+  runTransaction, getDocFromServer
 } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
 import {
   getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
@@ -1266,18 +1267,7 @@ const ERROR_SEVERITY=["긴급","높음","보통","낮음"];
 /* ════ 직원 인건비 : 직급 옵션 ════ */
 const EMP_POSITIONS=["대표","팀장","과장","대리","주임","사원","기술직","기타"];
 
-/* ════ 직원 월별 실제 급여 이력 시드 데이터 ════
-   출처: 2021_2026로봇사업팀_인건비.xlsx (총 6개 연도 시트, 226건)
-   - y: 지급연도, m: 지급월, n: 성명, s: 해당 월 실 지급 총액(급여, 원)
-   - 엑셀 원본에는 "급여" 한 컬럼만 존재하며 상여금·수당이 분리되어 있지 않음.
-     (예: 2024-09 지성준 10,414,000원처럼 특정 월에 큰 폭으로 증가한 금액은
-      해당 월 상여금이 급여에 합산되어 기록된 것으로 추정됨 — 세부 내역은
-      회계/급여대장 원본 확인 필요)
-   - 최초 1회 "엑셀 데이터 가져오기" 버튼으로 employeePayroll 컬렉션에
-     baseSalary=s, bonus=0 형태로 이관되며, 이후에는 실제 급여대장에 맞춰
-     기본급/상여금을 분리 입력할 수 있다. (하단 "상여금·퇴직금 처리 방식" 참고) */
-const PAYROLL_SEED_TOTAL=735745351; // Sheet7 피벗 "총합계"와 대사(reconcile) 확인용
-const PAYROLL_SEED=[{y:2021,m:1,n:"김대관",s:3000000},{y:2021,m:2,n:"김형배",s:4338710},{y:2021,m:2,n:"김대관",s:3000000},{y:2021,m:3,n:"김형배",s:3750000},{y:2021,m:3,n:"김대관",s:3000000},{y:2021,m:4,n:"김형배",s:3750000},{y:2021,m:4,n:"김대관",s:3000000},{y:2021,m:5,n:"김형배",s:3750000},{y:2021,m:5,n:"김대관",s:3000000},{y:2021,m:6,n:"김형배",s:3750000},{y:2021,m:6,n:"김대관",s:3000000},{y:2021,m:6,n:"강명구",s:2167000},{y:2021,m:7,n:"김대관",s:3000000},{y:2021,m:7,n:"강명구",s:2167000},{y:2021,m:8,n:"김대관",s:3000000},{y:2021,m:8,n:"강명구",s:2167000},{y:2021,m:9,n:"김대관",s:4000000},{y:2021,m:9,n:"정재민",s:2750000},{y:2021,m:9,n:"최정문",s:2430000},{y:2021,m:10,n:"김대관",s:3000000},{y:2021,m:10,n:"정재민",s:2750000},{y:2021,m:10,n:"최정문",s:2250000},{y:2021,m:11,n:"김대관",s:3000000},{y:2021,m:11,n:"정재민",s:2750000},{y:2021,m:11,n:"최정문",s:2250000},{y:2021,m:12,n:"김대관",s:3000000},{y:2021,m:12,n:"정재민",s:2750000},{y:2021,m:12,n:"최정문",s:2250000},{y:2022,m:1,n:"김대관",s:5334000},{y:2022,m:1,n:"정재민",s:3050000},{y:2022,m:1,n:"최정문",s:2250000},{y:2022,m:1,n:"배승진",s:2250000},{y:2022,m:2,n:"김대관",s:3334000},{y:2022,m:2,n:"정재민",s:2750000},{y:2022,m:2,n:"최정문",s:2250000},{y:2022,m:2,n:"배승진",s:2250000},{y:2022,m:3,n:"김대관",s:3334000},{y:2022,m:3,n:"정재민",s:2750000},{y:2022,m:3,n:"최정문",s:2250000},{y:2022,m:3,n:"배승진",s:2250000},{y:2022,m:4,n:"김대관",s:3334000},{y:2022,m:4,n:"정재민",s:2750000},{y:2022,m:4,n:"최정문",s:2250000},{y:2022,m:4,n:"배승진",s:2250000},{y:2022,m:5,n:"김대관",s:3334000},{y:2022,m:5,n:"정재민",s:2750000},{y:2022,m:5,n:"최정문",s:2250000},{y:2022,m:5,n:"배승진",s:2250000},{y:2022,m:6,n:"김대관",s:3334000},{y:2022,m:6,n:"정재민",s:2750000},{y:2022,m:6,n:"최정문",s:2250000},{y:2022,m:6,n:"배승진",s:2250000},{y:2022,m:7,n:"김대관",s:3334000},{y:2022,m:7,n:"정재민",s:2750000},{y:2022,m:7,n:"최정문",s:2250000},{y:2022,m:8,n:"김대관",s:3334000},{y:2022,m:8,n:"정재민",s:2750000},{y:2022,m:8,n:"최정문",s:2250000},{y:2022,m:9,n:"김대관",s:3334000},{y:2022,m:9,n:"최정문",s:2500000},{y:2022,m:10,n:"김대관",s:3334000},{y:2022,m:10,n:"최정문",s:2500000},{y:2022,m:11,n:"김대관",s:3334000},{y:2022,m:11,n:"최정문",s:2500000},{y:2022,m:12,n:"김대관",s:3334000},{y:2022,m:12,n:"최정문",s:2500000},{y:2023,m:1,n:"지성준",s:5334000},{y:2023,m:1,n:"김대관",s:3334000},{y:2023,m:1,n:"최정문",s:2500000},{y:2023,m:2,n:"지성준",s:5334000},{y:2023,m:2,n:"김대관",s:3334000},{y:2023,m:2,n:"최정문",s:2500000},{y:2023,m:3,n:"지성준",s:5334000},{y:2023,m:3,n:"김대관",s:3334000},{y:2023,m:3,n:"최정문",s:2500000},{y:2023,m:4,n:"지성준",s:5434000},{y:2023,m:4,n:"김대관",s:3584000},{y:2023,m:4,n:"최정문",s:2500000},{y:2023,m:5,n:"지성준",s:5434000},{y:2023,m:5,n:"김대관",s:3584000},{y:2023,m:5,n:"송준수",s:2167000},{y:2023,m:5,n:"최정문",s:2500000},{y:2023,m:6,n:"지성준",s:5434000},{y:2023,m:6,n:"김대관",s:3584000},{y:2023,m:6,n:"송준수",s:2167000},{y:2023,m:6,n:"최정문",s:2500000},{y:2023,m:7,n:"지성준",s:5434000},{y:2023,m:7,n:"김대관",s:3584000},{y:2023,m:7,n:"송준수",s:2167000},{y:2023,m:7,n:"최정문",s:2500000},{y:2023,m:8,n:"지성준",s:5434000},{y:2023,m:8,n:"김대관",s:3584000},{y:2023,m:8,n:"송준수",s:2167000},{y:2023,m:8,n:"최정문",s:2500000},{y:2023,m:9,n:"지성준",s:5434000},{y:2023,m:9,n:"김대관",s:3584000},{y:2023,m:9,n:"송준수",s:2167000},{y:2023,m:9,n:"최정문",s:2500000},{y:2023,m:10,n:"지성준",s:5434000},{y:2023,m:10,n:"김대관",s:3584000},{y:2023,m:10,n:"송준수",s:2167000},{y:2023,m:10,n:"최정문",s:2500000},{y:2023,m:11,n:"지성준",s:5434000},{y:2023,m:11,n:"김대관",s:3584000},{y:2023,m:11,n:"송준수",s:2167000},{y:2023,m:11,n:"최정문",s:2500000},{y:2023,m:12,n:"지성준",s:5434000},{y:2023,m:12,n:"김대관",s:3584000},{y:2023,m:12,n:"송준수",s:2167000},{y:2023,m:12,n:"최정문",s:2500000},{y:2024,m:1,n:"지성준",s:5734000},{y:2024,m:1,n:"김대관",s:3884000},{y:2024,m:1,n:"송준수",s:2467000},{y:2024,m:1,n:"최정문",s:2800000},{y:2024,m:2,n:"지성준",s:5434000},{y:2024,m:2,n:"김대관",s:3584000},{y:2024,m:2,n:"송준수",s:2167000},{y:2024,m:2,n:"최정문",s:2500000},{y:2024,m:3,n:"지성준",s:5434000},{y:2024,m:3,n:"김대관",s:3584000},{y:2024,m:3,n:"송준수",s:2167000},{y:2024,m:3,n:"최정문",s:2500000},{y:2024,m:4,n:"지성준",s:5434000},{y:2024,m:4,n:"김대관",s:3920000},{y:2024,m:4,n:"송준수",s:2167000},{y:2024,m:4,n:"최정문",s:2768000},{y:2024,m:5,n:"지성준",s:5434000},{y:2024,m:5,n:"김대관",s:3920000},{y:2024,m:5,n:"송준수",s:2167000},{y:2024,m:5,n:"최정문",s:2768000},{y:2024,m:6,n:"지성준",s:5434000},{y:2024,m:6,n:"김대관",s:3920000},{y:2024,m:6,n:"소윤식",s:5000000},{y:2024,m:6,n:"송준수",s:2167000},{y:2024,m:6,n:"최정문",s:2768000},{y:2024,m:7,n:"지성준",s:5434000},{y:2024,m:7,n:"김대관",s:3920000},{y:2024,m:7,n:"소윤식",s:5000000},{y:2024,m:7,n:"송준수",s:2375000},{y:2024,m:7,n:"최정문",s:2768000},{y:2024,m:8,n:"지성준",s:5434000},{y:2024,m:8,n:"김대관",s:3920000},{y:2024,m:8,n:"소윤식",s:5000000},{y:2024,m:8,n:"송준수",s:2375000},{y:2024,m:8,n:"임재욱",s:1017000},{y:2024,m:8,n:"최정문",s:2768000},{y:2024,m:9,n:"지성준",s:10414000},{y:2024,m:9,n:"김대관",s:3920000},{y:2024,m:9,n:"소윤식",s:5000000},{y:2024,m:9,n:"송준수",s:2375000},{y:2024,m:9,n:"임재욱",s:1017000},{y:2024,m:9,n:"최정문",s:2768000},{y:2024,m:10,n:"김대관",s:3920000},{y:2024,m:10,n:"소윤식",s:5000000},{y:2024,m:10,n:"송준수",s:2375000},{y:2024,m:10,n:"임재욱",s:1017000},{y:2024,m:10,n:"최정문",s:2768000},{y:2024,m:11,n:"김대관",s:3920000},{y:2024,m:11,n:"소윤식",s:5000000},{y:2024,m:11,n:"송준수",s:2375000},{y:2024,m:11,n:"임재욱",s:1017000},{y:2024,m:11,n:"최정문",s:2768000},{y:2024,m:12,n:"김대관",s:3920000},{y:2024,m:12,n:"소윤식",s:5000000},{y:2024,m:12,n:"송준수",s:2375000},{y:2024,m:12,n:"임재욱",s:1017000},{y:2024,m:12,n:"이찬우",s:1048387},{y:2025,m:1,n:"김대관",s:7820000},{y:2025,m:1,n:"소윤식",s:2522590},{y:2025,m:1,n:"송준수",s:4375000},{y:2025,m:1,n:"임재욱",s:1017000},{y:2025,m:1,n:"이찬우",s:2200000},{y:2025,m:2,n:"김대관",s:3920000},{y:2025,m:2,n:"송준수",s:2375000},{y:2025,m:2,n:"임재욱",s:1017000},{y:2025,m:2,n:"이찬우",s:2200000},{y:2025,m:3,n:"김대관",s:3920000},{y:2025,m:3,n:"송준수",s:2375000},{y:2025,m:3,n:"임재욱",s:1017000},{y:2025,m:3,n:"이찬우",s:2200000},{y:2025,m:4,n:"소윤식",s:6943806},{y:2025,m:4,n:"송준수",s:2563000},{y:2025,m:4,n:"임재욱",s:1020000},{y:2025,m:4,n:"허영재",s:2250000},{y:2025,m:4,n:"이찬우",s:1360000},{y:2025,m:5,n:"소윤식",s:5834000},{y:2025,m:5,n:"송준수",s:2563000},{y:2025,m:5,n:"임재욱",s:1020000},{y:2025,m:5,n:"허영재",s:2250000},{y:2025,m:6,n:"소윤식",s:5834000},{y:2025,m:6,n:"송준수",s:2563000},{y:2025,m:6,n:"임재욱",s:1020000},{y:2025,m:6,n:"허영재",s:2250000},{y:2025,m:6,n:"최종현",s:1193548},{y:2025,m:7,n:"최혁재",s:7600000},{y:2025,m:7,n:"소윤식",s:5934000},{y:2025,m:7,n:"송준수",s:2663000},{y:2025,m:7,n:"임재욱",s:1020000},{y:2025,m:7,n:"허영재",s:2350000},{y:2025,m:8,n:"최혁재",s:7600000},{y:2025,m:8,n:"소윤식",s:5934000},{y:2025,m:8,n:"허영재",s:2500000},{y:2025,m:9,n:"최혁재",s:8580640},{y:2025,m:9,n:"소윤식",s:5934000},{y:2025,m:9,n:"허영재",s:2500000},{y:2025,m:10,n:"소윤식",s:5934000},{y:2025,m:10,n:"허영재",s:2500000},{y:2025,m:11,n:"소윤식",s:5934000},{y:2025,m:11,n:"허영재",s:2500000},{y:2025,m:12,n:"소윤식",s:5934000},{y:2025,m:12,n:"허영재",s:2500000},{y:2025,m:12,n:"이형주",s:1480670},{y:2026,m:1,n:"이준기",s:4185000},{y:2026,m:1,n:"허영재",s:2500000},{y:2026,m:1,n:"이형주",s:2700000},{y:2026,m:2,n:"이준기",s:4612000},{y:2026,m:2,n:"허영재",s:2500000},{y:2026,m:2,n:"이형주",s:2700000},{y:2026,m:3,n:"허영재",s:2500000},{y:2026,m:3,n:"이형주",s:2700000},{y:2026,m:4,n:"허영재",s:2300000},{y:2026,m:4,n:"이형주",s:2500000},{y:2026,m:5,n:"허영재",s:2500000},{y:2026,m:5,n:"이형주",s:2700000},{y:2026,m:6,n:"허영재",s:2500000},{y:2026,m:6,n:"이형주",s:1350000}];
+// 급여 원본 데이터는 소스에 두지 않는다. 권한자가 payroll_seed.json 파일을 선택해 가져온다.
 
 const esc=v=>v==null?"":String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 
@@ -1556,6 +1546,21 @@ function allPMNames(){
 }
 
 
+function startAnalysisListeners(){
+  const listen=(name,assign)=>onSnapshot(collection(db,name),
+    q=>{assign(q.docs.map(d=>({id:d.id,...d.data()})));render(curPage);},
+    e=>console.error(name+" 조회 오류",e));
+  _analysisUnsubs=[
+    listen(COL.weeklyReports,v=>weeklyReports=v),
+    listen(COL.employees,v=>employees=v),
+    listen(COL.employeePayroll,v=>payrollRecords=v),
+  ];
+}
+function stopAnalysisListeners(){
+  _analysisUnsubs.forEach(u=>u());_analysisUnsubs=[];
+  weeklyReports=[];employees=[];payrollRecords=[];
+}
+
 let _listenersStarted=false;
 function startDataListeners(){
   if(_listenersStarted)return; // onAuthStateChanged가 재발화되어도 리스너가 중복 등록되지 않도록 방지
@@ -1565,42 +1570,192 @@ function startDataListeners(){
   onSnapshot(collection(db,COL.issues),s=>{issues=s.docs.map(d=>({id:d.id,...d.data()}));render(curPage);});
   onSnapshot(collection(db,COL.siteSurveys),s=>{siteSurveys=s.docs.map(d=>({id:d.id,...d.data()}));if(curPage==="survey")render(curPage);});
   onSnapshot(collection(db,COL.inventory),s=>{inventoryList=s.docs.map(d=>({id:d.id,...d.data()}));render(curPage);});
-  onSnapshot(collection(db,COL.weeklyReports),s=>{weeklyReports=s.docs.map(d=>({id:d.id,...d.data()}));render(curPage);});
   onSnapshot(collection(db,COL.errorCodes),s=>{errorCodes=s.docs.map(d=>({id:d.id,...d.data()}));render(curPage);});
-  onSnapshot(collection(db,COL.employees),s=>{employees=s.docs.map(d=>({id:d.id,...d.data()}));render(curPage);});
-  onSnapshot(collection(db,COL.employeePayroll),s=>{payrollRecords=s.docs.map(d=>({id:d.id,...d.data()}));render(curPage);});
   onSnapshot(collection(db,COL.supportSites),s=>{supportSites=s.docs.map(d=>({id:d.id,...d.data()}));render(curPage);});
   onSnapshot(collection(db,COL.manuals),s=>{manuals=s.docs.map(d=>({id:d.id,...d.data()}));render(curPage);});
   onSnapshot(collection(db,COL.productInfo),s=>{productInfo=s.docs.map(d=>({id:d.id,...d.data()}));render(curPage);});
 }
 
-/* ════ 로그인 / 로그아웃 (Firebase Authentication - 이메일/비밀번호) ════
-   ※ Firebase 콘솔 → Authentication → Sign-in method 에서 "이메일/비밀번호" 제공업체를 활성화하고,
-      Authentication → Users 탭에서 접속을 허용할 아이디(이메일)·비밀번호 계정을 미리 등록해야 함.
-      또한 Firestore 보안 규칙에도 request.auth != null 조건을 추가해야 로그인하지 않은 사용자가
-      API를 직접 호출해 데이터를 읽는 것까지 막을 수 있음(이 파일만으로는 화면 접근만 차단됨). */
+/* ════ 접속 제어 : 동시접속 차단 + 분석 메뉴 권한 ════
+   - 세션 식별자는 Firebase ID 토큰의 auth_time(로그인 시각). 같은 값을 firestore.rules가 서버에서 검증한다.
+   - 먼저 접속한 세션이 우선이며, 나중 접속은 거부된다.
+   - 브라우저 강제 종료 시에는 SESSION_TTL_MS가 지나야 다른 기기에서 접속할 수 있다. */
+const SESSION_TTL_MS=180000;      // firestore.rules의 180초와 반드시 일치
+const SESSION_BEAT_MS=30000;
+const ANALYSIS_PAGES=["statistics","profitability","compliance","report"];
+const ANALYSIS_ACTIONS=["_exportStatisticsExcel","_openAddEmployee","_openEditEmployee","_deleteEmployee",
+  "_openAddPayroll","_openEditPayroll","_deletePayroll","_importPayrollSeed",
+  "_saveReport","_previewReport","_printReport","_exportReportExcel"];
+
+let canAnalyze=false;
+let _session=null;            // {uid,authTime,ref,offset,timer,unsubs[]}
+let _leaving=false;           // 로그아웃·강제종료 진행 중
+let _hadUser=false;
+let _tabLock=false;
+let _submittedHere=false;
+
 const loginOverlay=document.getElementById("loginOverlay");
 const appRoot=document.getElementById("appRoot");
 const loginForm=document.getElementById("loginForm");
 const loginError=document.getElementById("loginError");
 const loginSubmitBtn=document.getElementById("loginSubmitBtn");
+const LOGIN_BTN_HTML=loginSubmitBtn?loginSubmitBtn.innerHTML:"로그인";
 
 setPersistence(auth,browserLocalPersistence).catch(e=>console.error("persistence 설정 실패",e));
 
-onAuthStateChanged(auth,user=>{
-  if(user){
-    loginOverlay.classList.add("hidden");
-    appRoot.style.display="";
-    const userBox=document.getElementById("sidebarUserBox");
-    if(userBox)userBox.innerHTML=`<svg class='ic' style='width:12px;height:12px;vertical-align:-2px;'><use href='#i-user'/></svg> ${esc(user.email||"")}`;
-    startDataListeners();
-    render(curPage);
-    _resumeSerialScanIfPending();
-  }else{
-    appRoot.style.display="none";
-    loginOverlay.classList.remove("hidden");
-    if(loginForm)loginForm.reset();
+/* 같은 브라우저의 두 번째 탭 차단 (탭이 닫히면 잠금은 자동 해제) */
+function acquireTabLock(){
+  if(_tabLock||!navigator.locks)return Promise.resolve(true);
+  return new Promise(resolve=>{
+    navigator.locks.request("pmo-single-tab",{ifAvailable:true},lock=>{
+      if(!lock){resolve(false);return;}
+      _tabLock=true;resolve(true);
+      return new Promise(()=>{});
+    }).catch(e=>{console.error(e);resolve(true);});
+  });
+}
+
+function showLogin(message="",{blocked=false}={}){
+  appRoot.style.display="none";
+  loginOverlay.classList.remove("hidden");
+  loginError.textContent=message;
+  loginForm.querySelectorAll("input").forEach(el=>el.disabled=blocked);
+  loginSubmitBtn.disabled=false;
+  loginSubmitBtn.type=blocked?"button":"submit";
+  loginSubmitBtn.onclick=blocked?()=>location.reload():null;
+  loginSubmitBtn.innerHTML=blocked?"다시 확인":LOGIN_BTN_HTML;
+}
+
+/* 단말 시계가 틀려도 만료 판정이 흔들리지 않도록 서버 시각과의 차이를 구한다 */
+async function serverOffset(uid){
+  const probe=doc(db,"sessionProbes",uid);
+  await setDoc(probe,{at:serverTimestamp()});
+  const snap=await getDocFromServer(probe);
+  return snap.data().at.toMillis()-Date.now();
+}
+
+async function claimSession(user){
+  const authTime=Number((await user.getIdTokenResult()).claims.auth_time);
+  const ref=doc(db,"sessions",user.uid);
+  const offset=await serverOffset(user.uid);
+  await runTransaction(db,async tx=>{
+    const snap=await tx.get(ref);
+    const d=snap.exists()?snap.data():null;
+    const alive=d&&d.heartbeatAt&&(Date.now()+offset-d.heartbeatAt.toMillis())<SESSION_TTL_MS;
+    if(alive&&d.authTime!==authTime){const err=new Error("in use");err.code="session/in-use";throw err;}
+    tx.set(ref,{authTime,email:user.email||"",userAgent:navigator.userAgent.slice(0,200),heartbeatAt:serverTimestamp()});
+  });
+  return{uid:user.uid,authTime,ref,timer:null,unsubs:[]};
+}
+
+async function heartbeat(){
+  const s=_session;if(!s||_leaving)return;
+  try{
+    await runTransaction(db,async tx=>{
+      const snap=await tx.get(s.ref);
+      if(!snap.exists()||snap.data().authTime!==s.authTime){const err=new Error("lost");err.code="session/lost";throw err;}
+      tx.update(s.ref,{heartbeatAt:serverTimestamp()});
+    });
+  }catch(e){
+    if(e.code==="session/lost"||e.code==="permission-denied")forceExit("다른 기기에서 접속했거나 관리자가 접속을 종료했습니다.");
+    else console.warn("접속 상태 갱신 실패(네트워크)",e);
   }
+}
+
+function watchSession(){
+  const s=_session;
+  s.timer=setInterval(heartbeat,SESSION_BEAT_MS);
+  s.unsubs.push(onSnapshot(s.ref,snap=>{
+    if(_leaving||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+    if(!snap.exists()||snap.data().authTime!==s.authTime)forceExit("다른 기기에서 접속했거나 관리자가 접속을 종료했습니다.");
+  },e=>console.error("세션 감시 오류",e)));
+  s.unsubs.push(onSnapshot(doc(db,"userRoles",s.uid),
+    snap=>setAnalysisAccess(snap.exists()&&snap.data().analysis===true),
+    e=>{console.error("권한 조회 오류",e);setAnalysisAccess(false);}));
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)heartbeat();});
+window.addEventListener("online",heartbeat);
+
+function endSession(){
+  if(!_session)return;
+  clearInterval(_session.timer);
+  _session.unsubs.forEach(u=>u());
+}
+
+/* 화면과 메모리의 데이터를 확실히 비우기 위해 로그아웃 후 새로고침한다 */
+async function forceExit(message){
+  if(_leaving)return;
+  _leaving=true;endSession();
+  try{sessionStorage.setItem("pmo-exit-reason",message);}catch(e){}
+  appRoot.style.display="none";
+  try{await signOut(auth);}catch(e){console.error(e);}
+  location.reload();
+}
+
+/* ── 분석 메뉴 권한 ── */
+function applyAnalysisMenu(){
+  document.querySelectorAll(".nav-item,.m-tab").forEach(el=>{
+    if(ANALYSIS_PAGES.includes(el.dataset.page))el.style.display=canAnalyze?"":"none";
+  });
+  document.querySelectorAll(".sidebar-section").forEach(el=>{
+    if(el.textContent.trim()==="분석")el.style.display=canAnalyze?"":"none";
+  });
+}
+let _analysisUnsubs=[];
+function setAnalysisAccess(allowed){
+  const revoked=canAnalyze&&!allowed;
+  const granted=!canAnalyze&&allowed;
+  canAnalyze=allowed;
+  applyAnalysisMenu();
+  if(granted)startAnalysisListeners();
+  if(revoked){
+    stopAnalysisListeners();
+    document.getElementById("modalOverlay").classList.add("hidden");
+    toast("분석 메뉴 열람 권한이 해제되었습니다","error");
+    render(ANALYSIS_PAGES.includes(curPage)?"dashboard":curPage);
+  }else if(granted)render(curPage);
+}
+applyAnalysisMenu(); // 권한 확인 전에는 숨김
+
+onAuthStateChanged(auth,async user=>{
+  if(!user){
+    if(_hadUser&&!_leaving){location.reload();return;} // 다른 탭에서 로그아웃된 경우
+    if(_leaving)return;
+    let reason="";
+    try{reason=sessionStorage.getItem("pmo-exit-reason")||"";sessionStorage.removeItem("pmo-exit-reason");}catch(e){}
+    showLogin(reason||loginError.textContent);
+    return;
+  }
+  _hadUser=true;
+  if(_session)return;
+  if(!_submittedHere&&document.hidden)await new Promise(r=>setTimeout(r,800)); // 로그인한 탭에 우선권
+  if(!(await acquireTabLock())){
+    showLogin("이 계정은 다른 탭에서 사용 중입니다. 그 탭을 닫은 뒤 다시 확인하세요.",{blocked:true});
+    return;
+  }
+  showLogin("접속 상태를 확인하는 중입니다...");
+  loginSubmitBtn.disabled=true;
+  try{
+    _session=await claimSession(user);
+  }catch(e){
+    console.error(e);
+    const msg=e.code==="session/in-use"
+      ?"이미 다른 기기에서 접속 중인 계정입니다. 해당 기기에서 로그아웃한 후 다시 시도하세요. (비정상 종료된 경우 약 3분 후 접속 가능)"
+      :"접속 확인에 실패했습니다. 네트워크 또는 보안 규칙 설정을 관리자에게 확인해주세요.";
+    _hadUser=false;
+    await signOut(auth).catch(console.error);
+    showLogin(msg);
+    return;
+  }
+  loginError.textContent="";
+  loginOverlay.classList.add("hidden");
+  appRoot.style.display="";
+  const userBox=document.getElementById("sidebarUserBox");
+  if(userBox)userBox.innerHTML=`<svg class='ic' style='width:12px;height:12px;vertical-align:-2px;'><use href='#i-user'/></svg> ${esc(user.email||"")}`;
+  watchSession();
+  startDataListeners();
+  render(curPage);
+  _resumeSerialScanIfPending();
 });
 
 if(loginForm)loginForm.addEventListener("submit",async e=>{
@@ -1611,9 +1766,10 @@ if(loginForm)loginForm.addEventListener("submit",async e=>{
   loginError.textContent="";
   loginSubmitBtn.disabled=true;
   loginSubmitBtn.innerHTML="로그인 중...";
+  _submittedHere=true;
   try{
     await signInWithEmailAndPassword(auth,email,pw);
-    // 성공 시 onAuthStateChanged가 화면 전환을 처리함
+    // 성공 시 onAuthStateChanged가 접속 확인과 화면 전환을 처리함
   }catch(err){
     console.error(err);
     const code=err&&err.code||"";
@@ -1623,15 +1779,18 @@ if(loginForm)loginForm.addEventListener("submit",async e=>{
     else if(code==="auth/user-not-found"||code==="auth/wrong-password"||code==="auth/invalid-credential")msg="아이디 또는 비밀번호가 일치하지 않습니다.";
     else if(code==="auth/too-many-requests")msg="로그인 시도가 너무 많습니다. 잠시 후 다시 시도해주세요.";
     loginError.textContent=msg;
-  }finally{
     loginSubmitBtn.disabled=false;
-    loginSubmitBtn.innerHTML="<svg class='ic'><use href='#i-lock'/></svg> 로그인";
+    loginSubmitBtn.innerHTML=LOGIN_BTN_HTML;
   }
 });
 
 window._logout=async function(){
   if(!confirm("로그아웃 하시겠습니까?"))return;
-  try{await signOut(auth);}catch(e){console.error(e);toast("로그아웃 중 오류가 발생했습니다","error");}
+  _leaving=true;
+  const s=_session;endSession();
+  try{if(s)await deleteDoc(s.ref);}catch(e){console.error("세션 해제 실패",e);}
+  try{await signOut(auth);location.reload();}
+  catch(e){console.error(e);toast("로그아웃 중 오류가 발생했습니다","error");}
 };
 
 const $overlay=document.getElementById("modalOverlay");
@@ -6654,16 +6813,25 @@ window._deletePayroll=async id=>{
 };
 /* 엑셀(2021_2026로봇사업팀_인건비.xlsx) 원본 데이터 최초 1회 가져오기.
    이미 가져온 연/월/성명 조합은 중복 등록하지 않는다(재클릭 안전). */
-window._importPayrollSeed=async()=>{
-  const existing=new Set(payrollRecords.map(p=>`${p.year}-${p.month}-${p.name}`));
-  const todo=PAYROLL_SEED.filter(r=>!existing.has(`${r.y}-${r.m}-${r.n}`));
-  if(!todo.length){toast("이미 모든 엑셀 데이터가 반영되어 있습니다","success");return;}
-  if(!confirm(`엑셀 원본의 ${todo.length}건을 "월별 실 지급 내역"으로 가져옵니다.\n(상여금 컬럼이 없어 전액 기본급으로 이관되며, 필요 시 개별 수정할 수 있습니다)\n계속하시겠습니까?`))return;
-  toast(`가져오는 중... (${todo.length}건)`);
-  for(const r of todo){
-    await addDoc(collection(db,COL.employeePayroll),{name:r.n,year:r.y,month:r.m,baseSalary:r.s,bonus:0,note:"엑셀 원본 데이터 최초 가져오기(상여금 미분리)",createdAt:serverTimestamp()});
-  }
-  toast("엑셀 데이터 가져오기가 완료되었습니다","success");
+window._importPayrollSeed=()=>{
+  const input=document.createElement("input");
+  input.type="file";input.accept=".json,application/json";
+  input.onchange=async()=>{
+    try{
+      const rows=JSON.parse(await input.files[0].text());
+      if(!Array.isArray(rows)||!rows.every(r=>r&&r.n&&Number.isFinite(r.y)&&Number.isFinite(r.m)&&Number.isFinite(r.s)))throw new Error("형식 오류");
+      const existing=new Set(payrollRecords.map(p=>`${p.year}-${p.month}-${p.name}`));
+      const todo=rows.filter(r=>!existing.has(`${r.y}-${r.m}-${r.n}`));
+      if(!todo.length){toast("이미 모든 데이터가 반영되어 있습니다","success");return;}
+      if(!confirm(`${todo.length}건을 "월별 실 지급 내역"으로 가져옵니다.\n계속하시겠습니까?`))return;
+      toast(`가져오는 중... (${todo.length}건)`);
+      for(const r of todo){
+        await addDoc(collection(db,COL.employeePayroll),{name:r.n,year:r.y,month:r.m,baseSalary:r.s,bonus:0,note:"엑셀 원본 데이터 최초 가져오기(상여금 미분리)",createdAt:serverTimestamp()});
+      }
+      toast("데이터 가져오기가 완료되었습니다","success");
+    }catch(e){console.error(e);toast("파일을 가져오지 못했습니다","error");}
+  };
+  input.click();
 };
 function payrollForName(name){return payrollRecords.filter(p=>p.name===name);}
 /* 직원의 "월 평균 인건비 추정치"를 계산한다.
@@ -10931,7 +11099,14 @@ const PAGES={
   issue:{fn:renderIssue,label:"Issue"},
 };
 
+/* 권한 없는 사용자의 내보내기·급여·보고서 동작 차단 */
+ANALYSIS_ACTIONS.forEach(name=>{
+  const fn=window[name];if(!fn)return;
+  window[name]=(...args)=>canAnalyze?fn(...args):toast("분석 메뉴 권한이 필요합니다","error");
+});
+
 function render(page){
+  if(ANALYSIS_PAGES.includes(page)&&!canAnalyze)page="dashboard";
   curPage=page;const p=PAGES[page]||PAGES.dashboard;
   document.getElementById("topTitle").textContent=p.label;
   document.getElementById("topBreadcrumb").textContent=p.label;
