@@ -140,6 +140,15 @@ input,select,textarea{font-family:inherit;}
 .tbl tbody tr:nth-child(even) td{background:rgba(248,250,252,.6);}
 .tbl tbody tr:hover td{background:var(--teal-lt);}
 .tbl .td-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+.tbl-site{font-size:12.5px;}
+.tbl-site th,.tbl-site td{padding:8px 7px;white-space:normal;word-break:keep-all;}
+.tbl-site th span{white-space:nowrap;}
+.tbl-site .num{text-align:right;}
+.tbl-site .sub{font-size:11px;color:var(--ink-4);}
+.tbl-site .date{white-space:nowrap;}
+.tbl-site .stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.tbl-site .loc-table-cell{max-width:140px;}
+.tbl-site .btn-sm{padding:4px 7px;font-size:11px;}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:30px;font-size:11.5px;font-weight:600;white-space:nowrap;letter-spacing:.1px;}
 .badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7;}
 .b-ready{background:#f1f5f9;color:#475569;}
@@ -323,7 +332,7 @@ input,select,textarea{font-family:inherit;}
 .as-photo-lightbox.show{display:flex;}
 .as-photo-lightbox img{max-width:92vw;max-height:92vh;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.5);}
 
-/* ════ 시리얼 사진 스캔 → Site Master 조회 ════ */
+/* ════ 시리얼 사진 스캔 → 계약 현장 조회 ════ */
 .serial-scan-preview{max-width:220px;max-height:220px;border-radius:var(--r);border:1px solid var(--line);display:block;margin-bottom:12px;object-fit:contain;background:var(--bg-2);}
 .serial-scan-spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:serialScanSpin .7s linear infinite;flex-shrink:0;}
 @keyframes serialScanSpin{to{transform:rotate(360deg);}}
@@ -794,7 +803,7 @@ input,select,textarea{font-family:inherit;}
   .modal::before{content:'';position:sticky;top:0;display:block;width:36px;height:4px;border-radius:2px;background:var(--line);margin:10px auto -2px;}
   .field input,.field select,.field textarea,.search-wrap input{font-size:16px;}
   .btn-icon{min-width:40px;min-height:40px;padding:9px;}
-  .m-tab{min-height:52px;}
+  .m-tab{min-height:52px;flex:1 0 auto;white-space:nowrap;padding-left:8px;padding-right:8px;}
   .kpi-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px;margin-bottom:16px;}
   .kpi-num{font-size:22px;}
   .kpi-card{padding:14px 14px;}
@@ -1019,13 +1028,13 @@ img,svg{-webkit-user-drag:none;user-drag:none;pointer-events:auto;}
         <li class="sidebar-section">메인</li>
         <li class="nav-item" data-page="dashboard"><span class="nav-ic"><svg class='ic'><use href='#i-home'/></svg></span>Dashboard</li>
         <li class="sidebar-section">관리</li>
-        <li class="nav-item" data-page="site"><span class="nav-ic"><svg class='ic'><use href='#i-building'/></svg></span>Site Master</li>
+        <li class="nav-item" data-page="site"><span class="nav-ic"><svg class='ic'><use href='#i-building'/></svg></span>계약 현장</li>
         <li class="nav-item" data-page="sitemargin"><span class="nav-ic"><svg class='ic'><use href='#i-dollar'/></svg></span>현장별 마진율</li>
-        <li class="nav-item" data-page="project"><span class="nav-ic"><svg class='ic'><use href='#i-tool'/></svg></span>Project</li>
+        <li class="nav-item" data-page="project"><span class="nav-ic"><svg class='ic'><use href='#i-tool'/></svg></span>A/S 접수 현황</li>
         <li class="nav-item" data-page="survey"><span class="nav-ic"><svg class='ic'><use href='#i-clipboard'/></svg></span>현장 답사 체크리스트</li>
-        <li class="nav-item" data-page="inventory"><span class="nav-ic"><svg class='ic'><use href='#i-package'/></svg></span>Inventory</li>
+        <li class="nav-item" data-page="inventory"><span class="nav-ic"><svg class='ic'><use href='#i-package'/></svg></span>보유 재고</li>
         <li class="nav-item" data-page="errorcode"><span class="nav-ic"><svg class='ic'><use href='#i-book'/></svg></span>오류코드 가이드</li>
-        <li class="nav-item" data-page="support"><span class="nav-ic"><svg class='ic'><use href='#i-life-buoy'/></svg></span>기술지원</li>
+        <li class="nav-item" data-page="support"><span class="nav-ic"><svg class='ic'><use href='#i-life-buoy'/></svg></span>기타 사항</li>
         <li class="nav-item" data-page="issue"><span class="nav-ic"><svg class='ic'><use href='#i-alert'/></svg></span>Issue</li>
         <li class="sidebar-section">분석</li>
         <li class="nav-item" data-page="statistics"><span class="nav-ic"><svg class='ic'><use href='#i-barchart'/></svg></span>Statistics</li>
@@ -1066,13 +1075,13 @@ img,svg{-webkit-user-drag:none;user-drag:none;pointer-events:auto;}
 
   <ul class="m-tabbar">
     <li class="m-tab" data-page="dashboard"><span class="m-tab-ic"><svg class='ic'><use href='#i-home'/></svg></span>Home</li>
-    <li class="m-tab" data-page="site"><span class="m-tab-ic"><svg class='ic'><use href='#i-building'/></svg></span>Site</li>
+    <li class="m-tab" data-page="site"><span class="m-tab-ic"><svg class='ic'><use href='#i-building'/></svg></span>계약 현장</li>
     <li class="m-tab" data-page="sitemargin"><span class="m-tab-ic"><svg class='ic'><use href='#i-dollar'/></svg></span>마진율</li>
-    <li class="m-tab" data-page="project"><span class="m-tab-ic"><svg class='ic'><use href='#i-tool'/></svg></span>Project</li>
+    <li class="m-tab" data-page="project"><span class="m-tab-ic"><svg class='ic'><use href='#i-tool'/></svg></span>A/S 접수 현황</li>
     <li class="m-tab" data-page="survey"><span class="m-tab-ic"><svg class='ic'><use href='#i-clipboard'/></svg></span>답사</li>
-    <li class="m-tab" data-page="inventory"><span class="m-tab-ic"><svg class='ic'><use href='#i-package'/></svg></span>Stock</li>
+    <li class="m-tab" data-page="inventory"><span class="m-tab-ic"><svg class='ic'><use href='#i-package'/></svg></span>보유 재고</li>
     <li class="m-tab" data-page="errorcode"><span class="m-tab-ic"><svg class='ic'><use href='#i-book'/></svg></span>오류</li>
-    <li class="m-tab" data-page="support"><span class="m-tab-ic"><svg class='ic'><use href='#i-life-buoy'/></svg></span>기술지원</li>
+    <li class="m-tab" data-page="support"><span class="m-tab-ic"><svg class='ic'><use href='#i-life-buoy'/></svg></span>기타 사항</li>
     <li class="m-tab" data-page="statistics"><span class="m-tab-ic"><svg class='ic'><use href='#i-barchart'/></svg></span>Stats</li>
     <li class="m-tab" data-page="profitability"><span class="m-tab-ic"><svg class='ic'><use href='#i-dollar'/></svg></span>수익성</li>
     <li class="m-tab" data-page="compliance"><span class="m-tab-ic"><svg class='ic'><use href='#i-award'/></svg></span>계약이행</li>
@@ -1368,7 +1377,7 @@ function warrantyTermsFor(brand,model){
   const looksNeoModel=m.includes("NEO");
   if(brand==="SPARKOZ"){
     // 브랜드는 SPARKOZ인데 모델명에 NEO 계열임을 시사하는 문자열("NEO")이 포함된 경우 —
-    // Inventory 브랜드 선택이 실수로 잘못됐을 가능성이 높다(예: 실제로는 NEO 로봇인데
+    // 보유 재고 브랜드 선택이 실수로 잘못됐을 가능성이 높다(예: 실제로는 NEO 로봇인데
     // 브랜드를 SPARKOZ로 등록해 18개월 표준보증이 잘못 적용되는 사례).
     if(m.includes("TN70"))return{...SPARKOZ_WARRANTY_TERMS.TN70,label:"SPARKOZ TN70",mismatch:looksNeoModel?`브랜드는 SPARKOZ인데 모델명에 "NEO"가 포함되어 있어 실제로는 NEO 제품(표준보증 12개월)일 가능성이 있습니다`:null};
     if(m.includes("TN10"))return{...SPARKOZ_WARRANTY_TERMS.TN10,label:"SPARKOZ TN10",mismatch:looksNeoModel?`브랜드는 SPARKOZ인데 모델명에 "NEO"가 포함되어 있어 실제로는 NEO 제품(표준보증 12개월)일 가능성이 있습니다`:null};
@@ -1376,7 +1385,7 @@ function warrantyTermsFor(brand,model){
   }
   if(brand==="NEO"){
     // 브랜드는 NEO인데 모델명에 SPARKOZ 전용 모델코드(TN70/TN10)가 포함된 경우 —
-    // Inventory 등록 시 브랜드·모델이 서로 다른 제품 정보로 잘못 입력됐을 가능성이 높으므로
+    // 보유 재고 등록 시 브랜드·모델이 서로 다른 제품 정보로 잘못 입력됐을 가능성이 높으므로
     // 표시용 경고 플래그(mismatch)를 함께 반환한다(계산 자체는 NEO 기준 그대로 진행).
     return{...NEO_WARRANTY_TERMS,label:"NEO",mismatch:looksSparkozModel?`모델명에 "${m.includes("TN70")?"TN70":"TN10"}"이 포함되어 있어 브랜드(NEO)와 모델 정보가 서로 다른 제품일 가능성이 있습니다`:null};
   }
@@ -1387,7 +1396,7 @@ function warrantyTermsFor(brand,model){
    제조사 정책 원문(Sparkoz Robot Warranty and Service Policy V3.0 §2.3)을 그대로 반영함.
      · 보증시작일(warrantyStartDate, 판매·임대 개시일 증빙)이 있으면 그 값을 그대로 사용
      · 증빙이 없으면, 제조사 정책상 "제조일자로부터 6개월 후 시작한 것으로 간주"하는데,
-       본 시스템은 제조일자를 별도 관리하지 않으므로 Inventory의 구매일(purchaseDate —
+       본 시스템은 제조일자를 별도 관리하지 않으므로 보유 재고의 구매일(purchaseDate —
        성주컴텍이 제조사로부터 입고받은 시점으로, 출고일에 가장 근접한 관리값)을 제조일의
        근사치로 사용해 동일하게 +6개월을 적용함
      · 어떤 경우에도 표준보증(연장보증 제외) 만료일은 구매일(출고 근사)로부터 24개월을
@@ -1409,7 +1418,7 @@ function calcProductWarranty(item){
     start=new Date(purchase);start.setMonth(start.getMonth()+6); // 증빙 없을 시 제조사 정책상 대체 기준(출고 근사+6개월)
     startBasis="assumed";
   }else{
-    return{ok:false,reason:"구매일(Inventory)·보증시작일 모두 미입력"};
+    return{ok:false,reason:"구매일(보유 재고)·보증시작일 모두 미입력"};
   }
   const extended=item.extendedWarranty==="Y"&&terms.extYears;
   const months=extended?terms.extYears*12:terms.months;
@@ -1765,7 +1774,7 @@ function _locationsTableCell(raw){
 
 /* ════════════════════════════════════
    추가 비용 항목(복수) 입력 필드 — "costitems" 타입
-   출장비·부품비·인건비 등, Inventory 원가에는 잡히지 않는 현장별
+   출장비·부품비·인건비 등, 보유 재고 원가에는 잡히지 않는 현장별
    추가 비용을 카테고리별로 여러 건 등록하고 합계를 이익율 계산에
    반영할 수 있도록 지원한다. 구조는 multilocation과 동일한 패턴.
 ════════════════════════════════════ */
@@ -3006,8 +3015,8 @@ function _buildASReportHTML(task,linkedSite,asRes){
   const laborCost=Number(task.laborCost)||0,travelCost=Number(task.travelCost)||0,partsCost=Number(task.partsCost)||0,logisticsCost=Number(task.logisticsCost)||0;
   const totalCost=laborCost+travelCost+partsCost+logisticsCost;
   const checklist=task.checklist||{};
-  // [상단 메타] 계약일·보증현황 — 현장 계약(Site Master)의 계약시작일·유지보수기간 기준으로 산출.
-  // ※ 아래 "6. 장비 이력" 표의 구매일·표준보증 만료일은 이와 별개로 Inventory 구매일 +
+  // [상단 메타] 계약일·보증현황 — 현장 계약(계약 현장)의 계약시작일·유지보수기간 기준으로 산출.
+  // ※ 아래 "6. 장비 이력" 표의 구매일·표준보증 만료일은 이와 별개로 보유 재고 구매일 +
   //   계약이행 현황과 동일한 제조사 표준보증 정책을 기준으로 산출하므로, 두 값이 서로
   //   다르게 표시될 수 있습니다(계약(현장) 기준 vs 장비(제조사) 기준의 서로 다른 산정 근거).
   const siteContractTxt=linkedSite&&linkedSite.contractStart?esc(linkedSite.contractStart):"-";
@@ -3020,7 +3029,7 @@ function _buildASReportHTML(task,linkedSite,asRes){
   }else{
     siteWarrantyMetaTxt=`<span style="color:#999;">현장 계약정보(계약시작일·유지보수기간) 미입력</span>`;
   }
-  // [하단 "6. 장비 이력" 표] 구매일·표준보증 — 접수 시리얼번호를 재고(Inventory) 시리얼과 매칭하여 자동 조회
+  // [하단 "6. 장비 이력" 표] 구매일·표준보증 — 접수 시리얼번호를 재고(보유 재고) 시리얼과 매칭하여 자동 조회
   const equipInv=(task.equipSN&&typeof inventoryList!=="undefined")
     ?inventoryList.find(x=>x.serial&&String(x.serial).trim()&&String(x.serial).trim()===String(task.equipSN).trim())
     :null;
@@ -3039,8 +3048,8 @@ function _buildASReportHTML(task,linkedSite,asRes){
         <div class="qdoc-meta-row"><span class="qdoc-meta-label">현장 담당자</span><span class="qdoc-meta-val">${esc(task.manager||"-")} ${task.phone?`(${esc(task.phone)})`:""}</span></div>
         <div class="qdoc-meta-row"><span class="qdoc-meta-label">모델명</span><span class="qdoc-meta-val">${esc(task.equipModel||"-")}</span></div>
         <div class="qdoc-meta-row"><span class="qdoc-meta-label">시리얼번호</span><span class="qdoc-meta-val">${esc(task.equipSN||"-")}</span></div>
-        <div class="qdoc-meta-row"><span class="qdoc-meta-label">계약일<br/><span style="font-weight:400;font-size:9px;color:#999;">(Site Master)</span></span><span class="qdoc-meta-val">${siteContractTxt}</span></div>
-        <div class="qdoc-meta-row"><span class="qdoc-meta-label">보증현황<br/><span style="font-weight:400;font-size:9px;color:#999;">(Site Master)</span></span><span class="qdoc-meta-val">${siteWarrantyMetaTxt}</span></div>
+        <div class="qdoc-meta-row"><span class="qdoc-meta-label">계약일<br/><span style="font-weight:400;font-size:9px;color:#999;">(계약 현장)</span></span><span class="qdoc-meta-val">${siteContractTxt}</span></div>
+        <div class="qdoc-meta-row"><span class="qdoc-meta-label">보증현황<br/><span style="font-weight:400;font-size:9px;color:#999;">(계약 현장)</span></span><span class="qdoc-meta-val">${siteWarrantyMetaTxt}</span></div>
         <div class="qdoc-meta-row"><span class="qdoc-meta-label">AS 구분</span><span class="qdoc-meta-val" style="font-weight:700;">${asLabel}</span></div>
       </div>
       <div class="qdoc-meta-col">
@@ -3064,9 +3073,9 @@ function _buildASReportHTML(task,linkedSite,asRes){
       let n=5;
       let out="";
       n++;
-      out+=`<div class="qdoc-section-title">■ ${n}. 장비 이력 (Inventory 구매일 · 표준보증 현황)</div>
+      out+=`<div class="qdoc-section-title">■ ${n}. 장비 이력 (보유 재고 구매일 · 표준보증 현황)</div>
       <div class="qdoc-table-wrap" style="margin-bottom:${equipInv?"4px":"14px"};"><table class="qdoc-items-table">
-        <thead><tr><th>구매일<br/><span style="font-weight:400;font-size:10px;color:#999;">(Inventory)</span></th><th>보증(워런티) 시작일<br/><span style="font-weight:400;font-size:10px;color:#999;">(계산 기준일)</span></th><th>표준보증 만료(예정)일<br/><span style="font-weight:400;font-size:10px;color:#999;">(계약이행 현황 기준)</span></th><th>연장보증</th><th>누적 사용시간</th><th>배정 현장</th></tr></thead>
+        <thead><tr><th>구매일<br/><span style="font-weight:400;font-size:10px;color:#999;">(보유 재고)</span></th><th>보증(워런티) 시작일<br/><span style="font-weight:400;font-size:10px;color:#999;">(계산 기준일)</span></th><th>표준보증 만료(예정)일<br/><span style="font-weight:400;font-size:10px;color:#999;">(계약이행 현황 기준)</span></th><th>연장보증</th><th>누적 사용시간</th><th>배정 현장</th></tr></thead>
         <tbody><tr class="num">
           <td>${equipPurchaseTxt}</td>
           <td>${equipWarr.ok?`${esc(equipWarr.start.toLocaleDateString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit"}))}<br/><span style="font-weight:400;font-size:9px;color:${equipWarr.startBasis==="assumed"?"#d97706":"#999"};">(${equipWarr.startBasis==="assumed"?"증빙 없음 · 구매일+6개월 간주":"판매·임대 개시일 증빙"})</span>`:(equipInv&&equipInv.warrantyStartDate?esc(equipInv.warrantyStartDate):"-")}</td>
@@ -3076,14 +3085,14 @@ function _buildASReportHTML(task,linkedSite,asRes){
           <td>${equipInv&&equipInv.siteName?esc(equipInv.siteName):"-"}</td>
         </tr></tbody>
       </table></div>
-      <div style="font-size:11.5px;color:#888;margin-bottom:14px;">${equipInv?`구매일은 <strong>Inventory(재고 시스템)</strong> 등록값을 그대로 적용했으며, 표준보증 만료(예정)일은 <strong>계약이행 현황</strong> 화면과 동일한 표준보증 정책(Sparkoz §2.2~2.5 / Avidbots Schedule C §1)을 기준으로 산정됩니다. 이는 상단에 표기된 <strong>계약일·보증현황(Site Master)</strong>과는 산정 기준이 서로 다른 별개 지표이므로(현장 계약 vs 장비 제조사 보증), 계약일·보증기간이 서로 다르게 표시될 수 있습니다. 현 AS 구분(${asLabel.replace(/<[^>]+>/g,"").trim()})은 현장 계약(Site Master) 유지보수 조건 기준으로, 장비 자체 표준보증과는 별개 기준이므로 함께 확인해주세요. ${equipWarr.ok?(equipWarr.expired?`※ 표준보증 만료 사유: ${esc(equipWarr.reason||"보증기간 경과")}`:""):`※ ${esc(equipWarr.reason||"")}`}${equipWarr.ok&&equipWarr.startBasis==="assumed"?`<br/><span style="color:#b45309;">※ Inventory에 "보증 시작일(판매·임대 개시일)"이 입력되어 있지 않아, 구매일(${equipPurchaseTxt})+6개월인 <strong>${esc(equipWarr.start.toLocaleDateString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit"}))}</strong>을 보증 시작일로 간주해 계산했습니다. 실제 판매·임대 개시일 증빙이 있다면 Inventory에 입력해주세요(입력 시 만료일이 재계산됩니다).</span>`:""}${equipWarr.ok&&equipWarr.mismatch?`<br/><span style="color:#dc2626;font-weight:700;">⚠ ${esc(equipWarr.mismatch)} — Inventory에서 이 장비(시리얼 ${esc(task.equipSN||"-")})의 브랜드·모델을 확인해주세요.</span>`:""}`:`※ 시리얼번호 "${esc(task.equipSN||"-")}"가 Inventory(재고 시스템)에 등록되어 있지 않아 구매일·표준보증 현황을 자동 조회할 수 없습니다. Inventory 등록 후 재발급하면 자동 반영됩니다. (상단의 계약일·보증현황은 Site Master 기준으로 별도 표시됩니다.)`}</div>`;
+      <div style="font-size:11.5px;color:#888;margin-bottom:14px;">${equipInv?`구매일은 <strong>보유 재고</strong> 등록값을 그대로 적용했으며, 표준보증 만료(예정)일은 <strong>계약이행 현황</strong> 화면과 동일한 표준보증 정책(Sparkoz §2.2~2.5 / Avidbots Schedule C §1)을 기준으로 산정됩니다. 이는 상단에 표기된 <strong>계약일·보증현황(계약 현장)</strong>과는 산정 기준이 서로 다른 별개 지표이므로(현장 계약 vs 장비 제조사 보증), 계약일·보증기간이 서로 다르게 표시될 수 있습니다. 현 AS 구분(${asLabel.replace(/<[^>]+>/g,"").trim()})은 현장 계약(계약 현장) 유지보수 조건 기준으로, 장비 자체 표준보증과는 별개 기준이므로 함께 확인해주세요. ${equipWarr.ok?(equipWarr.expired?`※ 표준보증 만료 사유: ${esc(equipWarr.reason||"보증기간 경과")}`:""):`※ ${esc(equipWarr.reason||"")}`}${equipWarr.ok&&equipWarr.startBasis==="assumed"?`<br/><span style="color:#b45309;">※ 보유 재고에 "보증 시작일(판매·임대 개시일)"이 입력되어 있지 않아, 구매일(${equipPurchaseTxt})+6개월인 <strong>${esc(equipWarr.start.toLocaleDateString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit"}))}</strong>을 보증 시작일로 간주해 계산했습니다. 실제 판매·임대 개시일 증빙이 있다면 보유 재고에 입력해주세요(입력 시 만료일이 재계산됩니다).</span>`:""}${equipWarr.ok&&equipWarr.mismatch?`<br/><span style="color:#dc2626;font-weight:700;">⚠ ${esc(equipWarr.mismatch)} — 보유 재고에서 이 장비(시리얼 ${esc(task.equipSN||"-")})의 브랜드·모델을 확인해주세요.</span>`:""}`:`※ 시리얼번호 "${esc(task.equipSN||"-")}"가 보유 재고에 등록되어 있지 않아 구매일·표준보증 현황을 자동 조회할 수 없습니다. 보유 재고 등록 후 재발급하면 자동 반영됩니다. (상단의 계약일·보증현황은 계약 현장 기준으로 별도 표시됩니다.)`}</div>`;
       if(equipInv&&(equipInv.repairs||[]).some(r=>r.status==="완료")){
         const closedRepairs=equipInv.repairs.filter(r=>r.status==="완료").slice().sort((a,b)=>(b.closeDate||"").localeCompare(a.closeDate||"")).slice(0,5);
         out+=`<div class="qdoc-table-wrap" style="margin-bottom:14px;"><table class="qdoc-items-table">
           <thead><tr><th>접수일→완료일</th><th>원인구분</th><th>조치결과</th><th>비용(원)</th></tr></thead>
           <tbody>${closedRepairs.map(r=>`<tr><td>${esc(r.openDate||"-")} → ${esc(r.closeDate||"-")}</td><td>${esc(r.causeType||"-")}</td><td>${esc(r.result||"-")}</td><td class="num">${r.cost?Number(r.cost).toLocaleString("ko-KR"):"-"}</td></tr>`).join("")}</tbody>
         </table></div>
-        <div style="font-size:11px;color:#999;margin-bottom:14px;">동일 장비(시리얼 ${esc(task.equipSN)}) 재고 관리 시스템에 등록된 과거 수리 이력 중 최근 ${closedRepairs.length}건입니다. 전체 이력은 Inventory 메뉴에서 확인 가능합니다.</div>`;
+        <div style="font-size:11px;color:#999;margin-bottom:14px;">동일 장비(시리얼 ${esc(task.equipSN)}) 재고 관리 시스템에 등록된 과거 수리 이력 중 최근 ${closedRepairs.length}건입니다. 전체 이력은 보유 재고 메뉴에서 확인 가능합니다.</div>`;
       }
       if(task.photos&&task.photos.length){
         n++;
@@ -3401,7 +3410,7 @@ const SITE_FIELDS=[
   {key:"installLocation",label:"현장 설치 위치(복수 후보 검토)",type:"multilocation",hint:"현장 내 설치 후보 위치를 여러 곳 등록해 비교 검토할 수 있습니다. 검토가 끝나면 최종 위치의 상태를 '확정'으로 변경하세요."},
   {key:"equipment",label:"장비",ph:"장비명 입력",pair:true},
   {key:"quantity",label:"수량",type:"number",pair:true},
-  {key:"serial",label:"시리얼",readOnly:true,hint:"Inventory에 이 현장으로 배정된 재고의 시리얼입니다 (자동 연동, 여러 대인 경우 콤마로 합산 표시)",pair:true,compute:vals=>_siteInventoryAgg(vals.name).serials.join(", ")||"배정된 재고 없음"},
+  {key:"serial",label:"시리얼",readOnly:true,hint:"보유 재고에 이 현장으로 배정된 재고의 시리얼입니다 (자동 연동, 여러 대인 경우 콤마로 합산 표시)",pair:true,compute:vals=>_siteInventoryAgg(vals.name).serials.join(", ")||"배정된 재고 없음"},
   {key:"contractType",label:"계약 방식",type:"select",opts:["신규","유지보수","연장","렌탈","판매"],pair:true},
   {key:"contractAmount",label:"계약 금액 · 매출(원)",type:"number",ph:"예: 15000000",pair:true},
   {key:"rentalContractTotal",label:"산출 금액(렌탈, 원)",readOnly:true,hint:"렌탈인 경우 계약금액(월 이용료) × 유지보수기간(개월수)으로 자동 계산됩니다. 이 화면 하단의 '유지보수 기간'을 입력해야 계산됩니다",compute:vals=>{
@@ -3412,10 +3421,10 @@ const SITE_FIELDS=[
     if(months<=0)return"유지보수 기간 입력 필요";
     return(monthly*months).toLocaleString("ko-KR")+"원 ("+monthly.toLocaleString("ko-KR")+"원 × "+months+"개월)";
   }},
-  {key:"contractCost",label:"재고 원가 · 매입/설치비(원)",readOnly:true,hint:"Inventory에 이 현장으로 배정된 재고들의 원가를 자동으로 합산한 금액입니다. 출장비·부품비·인건비 등 추가 비용은 왼쪽 메뉴의 '현장별 마진율'에서 등록·관리합니다.",pair:true,compute:vals=>{const c=_siteInventoryAgg(vals.name).totalCost;return c>0?c.toLocaleString("ko-KR"):"0";}},
+  {key:"contractCost",label:"재고 원가 · 매입/설치비(원)",readOnly:true,hint:"보유 재고에 이 현장으로 배정된 재고들의 원가를 자동으로 합산한 금액입니다. 출장비·부품비·인건비 등 추가 비용은 왼쪽 메뉴의 '현장별 마진율'에서 등록·관리합니다.",pair:true,compute:vals=>{const c=_siteInventoryAgg(vals.name).totalCost;return c>0?c.toLocaleString("ko-KR"):"0";}},
   {key:"extraCostsTotal",label:"추가 비용 합계(원, 참고용)",readOnly:true,hint:"'현장별 마진율' 메뉴에서 등록한 출장비·부품비·인건비 등 추가 비용의 합계입니다. 이 화면에서는 조회만 가능하며, 등록·수정은 '현장별 마진율' 메뉴에서 해주세요.",pair:true,compute:vals=>_costItemsTotal(vals.extraCosts).toLocaleString("ko-KR")},
-  {key:"projectQuoteTotal",label:"Project 견적서 금액 합계(원, 참고용)",readOnly:true,hint:"Project(접수관리) 메뉴에서 이 현장 앞으로 작성된 견적서 건별 금액(수량×단가)의 합계입니다. 견적서 발행 건은 입금(청구)으로 이어지는 매출이므로 아래 이익율 계산 시 매출에 자동으로 +반영되어 이익율이 상승하는 방향으로 작용합니다. 여러 건이 동시에 등록될 수 있으며 모두 합산됩니다. 등록·수정은 Project 메뉴의 견적서 작성 화면에서 해주세요.",pair:true,compute:vals=>_siteProjectQuoteTotal(vals.name).toLocaleString("ko-KR")},
-  {key:"profitMargin",label:"이익율(%)",readOnly:true,hint:"매출([렌탈: 계약금액×유지보수기간으로 산출한 금액 / 그 외: 계약금액] + 보증금 + Project에서 작성된 이 현장의 견적서 금액 합계 — 입금으로 이어지는 매출이므로 이익율이 상승합니다) 대비, 원가(재고 원가 + 추가 비용(출장비·부품비·인건비 등, '현장별 마진율' 메뉴에서 등록))를 기준으로 자동 계산됩니다",compute:vals=>{
+  {key:"projectQuoteTotal",label:"A/S 접수 현황 견적서 금액 합계(원, 참고용)",readOnly:true,hint:"A/S 접수 현황 메뉴에서 이 현장 앞으로 작성된 견적서 건별 금액(수량×단가)의 합계입니다. 견적서 발행 건은 입금(청구)으로 이어지는 매출이므로 아래 이익율 계산 시 매출에 자동으로 +반영되어 이익율이 상승하는 방향으로 작용합니다. 여러 건이 동시에 등록될 수 있으며 모두 합산됩니다. 등록·수정은 A/S 접수 현황 메뉴의 견적서 작성 화면에서 해주세요.",pair:true,compute:vals=>_siteProjectQuoteTotal(vals.name).toLocaleString("ko-KR")},
+  {key:"profitMargin",label:"이익율(%)",readOnly:true,hint:"매출([렌탈: 계약금액×유지보수기간으로 산출한 금액 / 그 외: 계약금액] + 보증금 + A/S 접수 현황에서 작성된 이 현장의 견적서 금액 합계 — 입금으로 이어지는 매출이므로 이익율이 상승합니다) 대비, 원가(재고 원가 + 추가 비용(출장비·부품비·인건비 등, '현장별 마진율' 메뉴에서 등록))를 기준으로 자동 계산됩니다",compute:vals=>{
     let revenue;
     if(vals.contractType==="렌탈"){
       const monthly=Number(vals.contractAmount)||0;
@@ -3446,12 +3455,12 @@ const SITE_FIELDS=[
 ];
 
 /* ════════════════════════════════════════════════════════════
-   시리얼 사진 촬영 → Site Master 자동 조회
+   시리얼 사진 촬영 → 계약 현장 자동 조회
    ------------------------------------------------------------
    장비에 부착된 시리얼 라벨을 카메라로 촬영(또는 갤러리에서 선택)하면
    브라우저 안에서 곧바로 OCR(Tesseract.js, 최초 사용 시 CDN에서 지연
-   로드)로 문자열을 인식하고, 인식된 문자열을 Inventory(재고)에 등록된
-   시리얼과 대조하여 일치하는 재고가 배정된 현장의 Site Master 정보를
+   로드)로 문자열을 인식하고, 인식된 문자열을 보유 재고에 등록된
+   시리얼과 대조하여 일치하는 재고가 배정된 현장의 계약 현장 정보를
    요약 카드로 보여준다. 별도 서버·API 키 없이 전적으로 브라우저에서 동작한다.
 
    인식률 개선(각도가 기울거나 반사·저조도로 글자가 뭉개진 라벨 대응):
@@ -3581,14 +3590,14 @@ function _levenshtein(a,b){
   return dp[m][n];
 }
 
-/* 인식 후보(정규화됨)와 Inventory 등록 시리얼(정규화됨)이 같은 장비를 가리키는지 판정.
+/* 인식 후보(정규화됨)와 보유 재고 등록 시리얼(정규화됨)이 같은 장비를 가리키는지 판정.
    ------------------------------------------------------------------------------
-   candBrand(후보 자체의 확정 브랜드, 라벨 위치 기반 추출 시 부여됨)가 있으면 Inventory
+   candBrand(후보 자체의 확정 브랜드, 라벨 위치 기반 추출 시 부여됨)가 있으면 보유 재고
    재고의 브랜드와 먼저 대조해 다른 브랜드끼리는 아예 매칭시키지 않는다(오매칭 방지).
    SPARKOZ 라벨은 "모델코드 8자리 + 개체 SN 6자리"를 이어붙인 긴 바코드 번호
    (예: TN70 라벨의 61001018060025, TN10C 라벨의 61011001000272)와, 그 SN만 별도
    표기한 짧은 값(예: "SN: 060025", "000272")이 한 라벨에 함께 인쇄되어 있고,
-   Inventory에는 통상 뒤 6자리 SN만 시리얼로 등록되어 있으므로, 브랜드가
+   보유 재고에는 통상 뒤 6자리 SN만 시리얼로 등록되어 있으므로, 브랜드가
    SPARKOZ인 경우는 "뒤 6자리 일치"만으로도 같은 장비로 인정한다.
    NEO(Avidbots)처럼 라벨의 SERIAL NUMBER를 그대로 쓰는 브랜드는 완전 일치만 인정한다. */
 function _serialMatches(candNorm,knownNorm,knownBrand,candBrand){
@@ -3602,7 +3611,7 @@ function _serialMatches(candNorm,knownNorm,knownBrand,candBrand){
   return false;
 }
 
-/* Inventory에 등록된 모든 시리얼 목록(정규화값·브랜드 포함) — 매칭 기준 데이터 */
+/* 보유 재고에 등록된 모든 시리얼 목록(정규화값·브랜드 포함) — 매칭 기준 데이터 */
 function _allKnownSerials(){
   const out=[];
   (inventoryList||[]).forEach(it=>{
@@ -3669,7 +3678,7 @@ function _extractSerialCandidates(text){
       띄우도록 해서, 인앱 브라우저가 페이지를 강제 재시작시키는 경우를 최대한 줄인다.
    2) 그래도 재시작이 발생하는 환경을 대비해, 사진 선택을 누르는 시점에 "시리얼
       스캔 진행 중" 표시를 sessionStorage에 남겨두고, 앱이 다시 켜져 로그인이
-      완료되면 이 표시를 확인해 자동으로 Site Master → 시리얼 스캔 화면으로
+      완료되면 이 표시를 확인해 자동으로 계약 현장 → 시리얼 스캔 화면으로
       복귀시킨다(_resumeSerialScanIfPending, onAuthStateChanged 안에서 호출). */
 const SERIAL_SCAN_RESUME_KEY="pmoSerialScanResumeV1";
 function _markSerialScanPending(){try{sessionStorage.setItem(SERIAL_SCAN_RESUME_KEY,"1");}catch(e){}}
@@ -3690,7 +3699,7 @@ new MutationObserver(()=>{
 let _serialScanResumeChecked=false;
 /* 로그인 완료(재로그인 포함) 직후 1회 호출된다. 사진 촬영 도중 페이지가
    재시작되어 로그인 화면을 거쳐 다시 들어온 경우, "진행 중" 표시가 남아있으므로
-   Site Master로 이동해 시리얼 스캔 모달을 자동으로 다시 열어준다. */
+   계약 현장으로 이동해 시리얼 스캔 모달을 자동으로 다시 열어준다. */
 function _resumeSerialScanIfPending(){
   if(_serialScanResumeChecked)return;
   _serialScanResumeChecked=true;
@@ -3710,11 +3719,11 @@ window._openSerialScan=function(){
   $overlay.classList.remove("hidden");
   $modal.innerHTML=`
     <div class="modal-header">
-      <div class="modal-title"><svg class='ic'><use href='#i-camera'/></svg> 시리얼 사진으로 Site Master 조회</div>
+      <div class="modal-title"><svg class='ic'><use href='#i-camera'/></svg> 시리얼 사진으로 계약 현장 조회</div>
       <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.add('hidden')"><svg class='ic'><use href='#i-x'/></svg></button>
     </div>
     <div class="modal-body">
-      <div class="as-hint"><span class="as-hint-icon"><svg class='ic'><use href='#i-bulb'/></svg></span><span>장비에 부착된 시리얼 라벨이 화면에 크고 선명하게 나오도록 촬영해주세요. 인식된 시리얼과 일치하는 재고가 배정된 현장의 Site Master 핵심 정보가 아래에 요약 카드로 표시됩니다. (Avidbots는 라벨의 "SERIAL NUMBER" 우측 7자리, SPARKOZ는 하단 바코드 번호 14자리 중 뒤 6자리로 자동 조회됩니다). 사진 인식이 잘 안 되면 아래 직접 입력란에 시리얼을 타이핑해서 바로 조회할 수도 있습니다.</span></div>
+      <div class="as-hint"><span class="as-hint-icon"><svg class='ic'><use href='#i-bulb'/></svg></span><span>장비에 부착된 시리얼 라벨이 화면에 크고 선명하게 나오도록 촬영해주세요. 인식된 시리얼과 일치하는 재고가 배정된 현장의 계약 현장 핵심 정보가 아래에 요약 카드로 표시됩니다. (Avidbots는 라벨의 "SERIAL NUMBER" 우측 7자리, SPARKOZ는 하단 바코드 번호 14자리 중 뒤 6자리로 자동 조회됩니다). 사진 인식이 잘 안 되면 아래 직접 입력란에 시리얼을 타이핑해서 바로 조회할 수도 있습니다.</span></div>
       <input type="file" id="serialScanInput" accept="image/*" style="display:none;" onchange="window._runSerialScan(this)"/>
       <button type="button" class="btn btn-primary" onclick="window._triggerSerialScanCapture()"><svg class='ic'><use href='#i-camera'/></svg> 사진 촬영 / 선택</button>
       ${_serialManualHtml()}
@@ -3769,7 +3778,7 @@ window._runSerialScan=async function(input){
   }
 };
 
-/* 인식된 후보 문자열들을 Inventory 시리얼과 대조 — 정확히 일치하면 바로 표를 그리고,
+/* 인식된 후보 문자열들을 보유 재고 시리얼과 대조 — 정확히 일치하면 바로 표를 그리고,
    없으면 편집거리 기준 유사 후보를 제시해 사용자가 직접 고를 수 있게 한다 */
 function _resolveSerialCandidates(candidates,previewUrl,rawText){
   const resultBox=document.getElementById("serialScanResult");if(!resultBox)return;
@@ -3810,7 +3819,7 @@ function _resolveSerialCandidates(candidates,previewUrl,rawText){
   }
   resultBox.innerHTML=`
     ${previewUrl?`<img src="${previewUrl}" class="serial-scan-preview"/>`:""}
-    <div class="serial-scan-fail-note">등록된 재고 시리얼과 일치하는 항목을 찾지 못했습니다. 시리얼 라벨이 선명하게 나오도록 다시 촬영하거나, Inventory에 해당 시리얼이 등록되어 있는지 확인해주세요.</div>
+    <div class="serial-scan-fail-note">등록된 재고 시리얼과 일치하는 항목을 찾지 못했습니다. 시리얼 라벨이 선명하게 나오도록 다시 촬영하거나, 보유 재고에 해당 시리얼이 등록되어 있는지 확인해주세요.</div>
     <div class="serial-scan-rawtext">인식된 텍스트: ${rawTextShort}</div>
     ${_serialManualHtml()}`;
 }
@@ -3820,7 +3829,7 @@ window._pickSerialSuggestion=function(raw){
   _renderSerialScanTable([raw],previewImg?previewImg.src:null);
 };
 
-/* 시리얼 스캔 결과 카드 안에 표시할 "Inventory 수리 관리 이력" 블록.
+/* 시리얼 스캔 결과 카드 안에 표시할 "보유 재고 수리 관리 이력" 블록.
    ------------------------------------------------------------------------------
    해당 현장에 매칭된 재고(보통 1건, 동일 시리얼이 여러 재고 레코드에 걸쳐
    있을 가능성까지 대비해 배열로 받는다) 각각의 repairs 배열(수리 접수→완료
@@ -3840,7 +3849,7 @@ function _serialScanRepairHistoryHtml(invItems){
 
   if(!allRepairs.length){
     return`<div class="mc-fields" style="border-top:1px dashed var(--line);padding-top:10px;margin-top:2px;">
-      <div class="mc-label" style="margin-bottom:8px;">수리 이력 (Inventory)</div>
+      <div class="mc-label" style="margin-bottom:8px;">수리 이력 (보유 재고)</div>
       <div style="font-size:12.5px;color:var(--ink-5);">등록된 수리 이력이 없습니다</div>
       ${manageBtn}
     </div>`;
@@ -3874,19 +3883,19 @@ function _serialScanRepairHistoryHtml(invItems){
   }).join(""):`<div style="font-size:12.5px;color:var(--ink-5);padding:2px 0 4px;">완료된 수리 이력이 없습니다</div>`;
 
   const moreNote=closedAll.length>closed.length
-    ?`<div style="font-size:11px;color:var(--ink-5);margin-top:2px;">최근 ${closed.length}건만 표시 · 전체 완료 이력 ${closedAll.length}건은 Inventory &gt; 수리 관리에서 확인하세요.</div>`
+    ?`<div style="font-size:11px;color:var(--ink-5);margin-top:2px;">최근 ${closed.length}건만 표시 · 전체 완료 이력 ${closedAll.length}건은 보유 재고 &gt; 수리 관리에서 확인하세요.</div>`
     :"";
 
   return`<div class="mc-fields" style="border-top:1px dashed var(--line);padding-top:10px;margin-top:2px;">
-    <div class="mc-label" style="margin-bottom:8px;">수리 이력 (Inventory) ${open?'':`· 완료 ${closedAll.length}건`}</div>
+    <div class="mc-label" style="margin-bottom:8px;">수리 이력 (보유 재고) ${open?'':`· 완료 ${closedAll.length}건`}</div>
     ${openHtml}${closedHtml}${moreNote}${manageBtn}
   </div>`;
 }
 
-/* 확정된 시리얼(들)로 Inventory→배정 현장을 찾아 Site Master 핵심 정보를
+/* 확정된 시리얼(들)로 보유 재고→배정 현장을 찾아 계약 현장 핵심 정보를
    "간단한 요약 카드" 형태로 렌더링한다(넓은 다열 표 대신, 촬영 직후 한눈에
    확인 가능한 핵심 항목만 카드로 정리 — 상세 수정은 버튼으로 이동해서 처리).
-   ※ 각 현장 카드에는 Site Master 기본 정보 아래에, 동일 장비(매칭된 Inventory
+   ※ 각 현장 카드에는 계약 현장 기본 정보 아래에, 동일 장비(매칭된 보유 재고
    재고)의 "수리 이력"도 함께 요약해서 보여준다(_serialScanRepairHistoryHtml). */
 function _renderSerialScanTable(serials,previewUrl){
   const resultBox=document.getElementById("serialScanResult");if(!resultBox)return;
@@ -3900,7 +3909,7 @@ function _renderSerialScanTable(serials,previewUrl){
   if(!matchedSites.length){
     resultBox.innerHTML=`${previewHtml}
       <div class="serial-scan-summary">인식된 시리얼: <strong>${serials.map(esc).join(", ")}</strong></div>
-      <div class="serial-scan-fail-note">${matchedInv.length?"이 시리얼이 배정된 현장(Site Master)을 찾지 못했습니다. Inventory에서 배정 현장을 지정해주세요.":"Inventory(재고)에 이 시리얼이 등록되어 있지 않습니다. 먼저 Inventory에 등록해주세요."}</div>
+      <div class="serial-scan-fail-note">${matchedInv.length?"이 시리얼이 배정된 현장(계약 현장)을 찾지 못했습니다. 보유 재고에서 배정 현장을 지정해주세요.":"보유 재고에 이 시리얼이 등록되어 있지 않습니다. 먼저 보유 재고에 등록해주세요."}</div>
       <div style="margin-top:14px;">${retakeBtn}</div>
       ${_serialManualHtml()}`;
     return;
@@ -4000,7 +4009,7 @@ window._showMonthlyFeeReference=function(){
       <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.add('hidden')"><svg class='ic'><use href='#i-x'/></svg></button>
     </div>
     <div class="modal-body">
-      <div class="as-hint"><span class="as-hint-icon"><svg class='ic'><use href='#i-bulb'/></svg></span><span>금액 확인 후 Site Master에서 해당 현장의 계약금액(매출)을 직접 입력해주세요.</span></div>
+      <div class="as-hint"><span class="as-hint-icon"><svg class='ic'><use href='#i-bulb'/></svg></span><span>금액 확인 후 계약 현장에서 해당 현장의 계약금액(매출)을 직접 입력해주세요.</span></div>
       <div class="mc-fields">${rows}</div>
     </div>
     <div class="modal-footer">
@@ -4037,11 +4046,11 @@ window._applyContractAmountImport=async function(){
   }catch(e){console.error(e);toast("반영 중 오류가 발생했습니다","error");}
 };
 
-window._openAddSite=()=>openModal({title:"신규 현장 등록",fields:SITE_FIELDS,hint:"계약 시작일과 유지보수 기간 입력 시 AS 구분이 자동 산출됩니다. 시리얼·재고 원가는 Inventory에서 이 현장으로 배정한 재고를 기준으로 자동 합산되며, 현장을 먼저 등록한 뒤 Inventory에서 재고를 배정해주세요. 계약방식이 렌탈인 경우 계약금액(월 이용료) × 유지보수 기간(개월수)으로 산출 금액이 자동 계산되고, 이 산출 금액을 기준으로 이익율이 자동 계산됩니다. 출장비·부품비·인건비 등 재고 원가에 잡히지 않는 추가 비용은 '추가 비용' 항목에 등록하면 원가에 반영되어 이익율 계산에 함께 반영되며, Project에서 이 현장 앞으로 작성한 견적서 금액(입금으로 이어지는 매출, 여러 건 가능)은 별도 등록 없이 매출에 자동으로 +반영되어 이익율이 상승합니다.",
+window._openAddSite=()=>openModal({title:"신규 현장 등록",fields:SITE_FIELDS,hint:"계약 시작일과 유지보수 기간 입력 시 AS 구분이 자동 산출됩니다. 시리얼·재고 원가는 보유 재고에서 이 현장으로 배정한 재고를 기준으로 자동 합산되며, 현장을 먼저 등록한 뒤 보유 재고에서 재고를 배정해주세요. 계약방식이 렌탈인 경우 계약금액(월 이용료) × 유지보수 기간(개월수)으로 산출 금액이 자동 계산되고, 이 산출 금액을 기준으로 이익율이 자동 계산됩니다. 출장비·부품비·인건비 등 재고 원가에 잡히지 않는 추가 비용은 '추가 비용' 항목에 등록하면 원가에 반영되어 이익율 계산에 함께 반영되며, A/S 접수 현황에서 이 현장 앞으로 작성한 견적서 금액(입금으로 이어지는 매출, 여러 건 가능)은 별도 등록 없이 매출에 자동으로 +반영되어 이익율이 상승합니다.",
   onSave:async d=>{await addDoc(collection(db,COL.site),{...d,status:"준비",createdAt:serverTimestamp()});toast("현장이 등록되었습니다","success");}});
 window._openEditSite=id=>{
   const s=site.find(x=>x.id===id);if(!s)return;
-  openModal({title:"현장 수정",fields:SITE_FIELDS,values:s,hint:"시리얼·원가는 Inventory에서 이 현장으로 배정된 재고 기준으로 자동 합산되어 표시되며, 여기서는 직접 수정할 수 없습니다. 변경이 필요하면 Inventory에서 재고를 수정해주세요.",
+  openModal({title:"현장 수정",fields:SITE_FIELDS,values:s,hint:"시리얼·원가는 보유 재고에서 이 현장으로 배정된 재고 기준으로 자동 합산되어 표시되며, 여기서는 직접 수정할 수 없습니다. 변경이 필요하면 보유 재고에서 재고를 수정해주세요.",
     onSave:async d=>{await updateDoc(doc(db,COL.site,id),d);toast("수정되었습니다","success");}});
 };
 window._updateSiteStatus=async(id,status)=>{
@@ -4072,7 +4081,7 @@ window._viewSitePhoto=id=>{
     </div>
     <div class="modal-body"><img src="${s.photo}" class="site-photo-view" alt="현장 사진"/></div>`;
 };
-/* 현장(Site Master)에 첨부된 계약서(PDF, 최대 3건) 열람 — 매뉴얼과 동일한 내장 뷰어(_viewPdfDataUrl)를 재사용,
+/* 현장(계약 현장)에 첨부된 계약서(PDF, 최대 3건) 열람 — 매뉴얼과 동일한 내장 뷰어(_viewPdfDataUrl)를 재사용,
    다운로드는 지원하지 않고 시스템 내에서만 열람 가능하다. 외부 링크(contractFileUrl*)로 등록된
    경우는 새 탭으로 바로 연다(용량이 크거나 PDF가 아닌 계약서는 외부 링크로 등록하도록 안내).
    ※ 기존 단일 계약서 필드(contractFile/contractFileUrl)를 1번 슬롯으로 그대로 사용해
@@ -4089,7 +4098,7 @@ window._viewSiteContract=(id,slotIdx)=>{
   if(!meta){toast("등록된 계약서 첨부파일이 없습니다","error");return;}
   _viewPdfDataUrl(s[slot.file],`${s.name||"현장"} · 계약서${SITE_CONTRACT_SLOTS.length>1?(slotIdx||0)+1:""}`);
 };
-/* Site Master 표/카드에서 공용으로 쓰는 "계약서" 열람·링크 버튼 묶음.
+/* 계약 현장 표/카드에서 공용으로 쓰는 "계약서" 열람·링크 버튼 묶음.
    최대 3개 슬롯을 순회하며, 업로드된 PDF가 있는 슬롯은 열람 버튼을, 외부 링크가
    등록된 슬롯은 링크 버튼을 보여준다. 첨부된 것이 하나도 없으면 "미첨부"로 표시한다. */
 function _siteContractActionsHtml(s){
@@ -4119,25 +4128,21 @@ function renderSiteResults(){
     else{va=(a[col]||"").toString();vb=(b[col]||"").toString();}
     const cmp=va<vb?-1:va>vb?1:0;return siteSort.dir==="asc"?cmp:-cmp;
   });
-  const thSort=(col,label,style="")=>`<th style="cursor:pointer;user-select:none;white-space:nowrap;${style}" onclick="_siteSortBy('${col}')">${label}${siteSortIcon(col)}</th>`;
+  const srt=(col,label)=>`<span style="cursor:pointer;" onclick="_siteSortBy('${col}')">${label}${siteSortIcon(col)}</span>`;
+  const th=(top,bottom,cls="")=>`<th class="${cls}">${top}${bottom?`<br/>${bottom}`:""}</th>`;
+  const sub=v=>`<div class="sub">${v}</div>`;
   const tBody=list.map(s=>`<tr>
-    <td style="font-weight:600;">${esc(s.name)}</td><td>${esc(s.client)}</td>
-    <td>${esc(s.siteManager)||"-"}</td><td>${esc(s.siteManagerPhone)||"-"}</td>
+    <td><strong>${esc(s.name)}</strong>${sub(esc(s.client))}</td>
+    <td>${esc(s.siteManager)||"-"}${sub(esc(s.siteManagerPhone)||"-")}</td>
     <td>${_locationsTableCell(s.installLocation)}</td>
-    <td>${esc(s.equipment)||"-"}</td><td>${esc(s.quantity)||"-"}</td>
-    <td>${bContract(s.contractType)}</td>
-    <td style="text-align:right;">${_siteContractAmountCell(s)}</td>
-    <td style="text-align:right;color:var(--ink-5);">${_siteCostCell(s)}</td>
-    <td style="text-align:right;">${_siteMarginCell(s)}</td>
-    <td style="text-align:right;color:var(--violet);">${s.deposit?Number(s.deposit).toLocaleString("ko-KR")+"원":"-"}</td>
-    <td>${esc(s.contractStart)||"-"}</td>
-    <td>${esc(s.contractEnd)||"-"}</td>
-    <td><div style="line-height:1.3;">${esc(s.maintenancePeriod)||"-"}${asExpireText(s.contractStart,s.maintenancePeriod)}</div></td>
-    <td>${esc(s.pm)||"-"}</td><td>${bSite(s.status)}</td>
-    <td>${bAS(s.contractStart,s.maintenancePeriod)}</td>
-    <td>${siteThumb(s)}</td>
-    <td>${_siteContractActionsHtml(s)}</td>
-    <td><div class="td-actions">
+    <td>${esc(s.equipment)||"-"}${sub(esc(s.quantity)?esc(s.quantity)+"대":"-")}</td>
+    <td><div class="stack">${bContract(s.contractType)}${bSite(s.status)}${bAS(s.contractStart,s.maintenancePeriod)}</div></td>
+    <td class="num">${_siteContractAmountCell(s)}${s.deposit?`<div class="sub">보증금 ${Number(s.deposit).toLocaleString("ko-KR")}원</div>`:""}</td>
+    <td class="num">${_siteMarginCell(s)}<div class="sub">원가 ${_siteCostCell(s)}</div></td>
+    <td><span class="date">${esc(s.contractStart)||"-"}</span> ~ <span class="date">${esc(s.contractEnd)||"-"}</span>${sub(esc(s.maintenancePeriod)||"-")}${asExpireText(s.contractStart,s.maintenancePeriod)}</td>
+    <td>${esc(s.pm)||"-"}</td>
+    <td><div class="stack">${s.photo?siteThumb(s):""}${_siteContractActionsHtml(s)}</div></td>
+    <td><div class="stack">
       <button class="btn-icon edit" onclick="_openEditSite('${s.id}')"><svg class='ic'><use href='#i-edit'/></svg></button>
       <button class="btn btn-sm btn-secondary" onclick="_updateSiteStatus('${s.id}','진행')">진행</button>
       <button class="btn btn-sm" style="background:var(--rose-lt);color:var(--rose);" onclick="_updateSiteStatus('${s.id}','만료')">만료</button>
@@ -4175,11 +4180,9 @@ function renderSiteResults(){
       </div>
     </div>
   </div>`).join("");
-  ra.innerHTML=`<div class="tbl-wrap"><table class="tbl"><thead><tr>
-    ${thSort("name","현장명")}${thSort("client","고객사")}${thSort("siteManager","현장 담당자")}${thSort("siteManagerPhone","연락처")}<th>설치 위치(후보)</th>${thSort("equipment","장비")}${thSort("quantity","수량")}${thSort("contractType","계약방식")}
-    ${thSort("contractAmount","계약금액(매출)","text-align:right;")}${thSort("contractCost","원가","text-align:right;")}${thSort("profitMargin","이익율","text-align:right;")}${thSort("deposit","보증금","text-align:right;")}
-    ${thSort("contractStart","계약시작")}${thSort("contractEnd","계약종료")}<th>유지보수기간</th>${thSort("pm","PM")}
-    ${thSort("status","상태")}<th style="color:var(--teal-dk);">AS 구분</th><th>사진</th><th>계약서</th><th>관리</th>
+  ra.innerHTML=`<div class="tbl-wrap"><table class="tbl tbl-site"><thead><tr>
+    ${th(srt("name","현장명"),srt("client","고객사"))}${th(srt("siteManager","담당자"),srt("siteManagerPhone","연락처"))}${th("설치 위치")}${th(srt("equipment","장비"),srt("quantity","수량"))}${th(srt("contractType","계약방식"),srt("status","상태"))}
+    ${th(srt("contractAmount","계약금액"),srt("deposit","보증금"),"num")}${th(srt("profitMargin","이익율"),srt("contractCost","원가"),"num")}${th(srt("contractStart","계약시작"),srt("contractEnd","계약종료"))}${th(srt("pm","PM"))}${th("사진·계약서")}${th("관리")}
   </tr></thead><tbody>${tBody}</tbody></table></div>
   <div class="mc-list">${mCards}</div>`;
 }
@@ -4188,11 +4191,11 @@ _renderers.site=renderSiteResults;
 /* ════════════════════════════════════
    현장별 마진율 — 왼쪽 메뉴의 별도 카테고리
    ------------------------------------------------------------------
-   Site Master에 입력된 계약금액(매출)·재고 원가·추가 비용(출장비·부품비 등)을
+   계약 현장에 입력된 계약금액(매출)·재고 원가·추가 비용(출장비·부품비 등)을
    그대로 활용해 현장별 이익율만 모아서 한눈에 확인·정렬·검색할 수 있는 전용
-   화면이다. 계산 로직은 Site Master와 완전히 동일한 함수(_siteMarginRevenue,
+   화면이다. 계산 로직은 계약 현장과 완전히 동일한 함수(_siteMarginRevenue,
    _siteDisplayCost, _siteMargin, _costItemsTotal 등)를 재사용하므로 두 화면의
-   수치는 항상 일치하며, 값 수정(계약금액·추가 비용 등록 등)은 "Site Master에서
+   수치는 항상 일치하며, 값 수정(계약금액·추가 비용 등록 등)은 "계약 현장에서
    수정" 버튼으로 기존 현장 수정 모달을 그대로 열어서 처리한다(이중 관리 방지).
 ════════════════════════════════════ */
 let siteMarginSort={col:"margin",dir:"desc"};
@@ -4208,7 +4211,7 @@ function siteMarginSortIcon(col){
 function renderSiteMargin(){
   $content.innerHTML=`
     <div class="page-head">
-      <div><div class="page-title">현장별 마진율</div><div class="page-subtitle">Site Master의 계약금액에 Project에서 작성된 이 현장의 견적서 금액(입금·청구로 이어지는 매출, 여러 건 가능)을 더한 매출과, 재고 원가에 출장비·부품비·인건비 등 추가 비용을 더한 원가를 반영한 현장별 이익율을 모아서 관리합니다. '추가 비용 관리' 버튼으로 이 화면에서 바로 출장비·부품비·인건비를 등록할 수 있고, 계약금액 등 그 외 항목은 'Site Master에서 수정' 버튼으로 이동해서 처리합니다. Project에서 작성한 견적서 금액은 별도 등록 없이 매출에 자동으로 +반영되어 이익율이 상승합니다.</div></div>
+      <div><div class="page-title">현장별 마진율</div><div class="page-subtitle">계약 현장의 계약금액에 A/S 접수 현황에서 작성된 이 현장의 견적서 금액(입금·청구로 이어지는 매출, 여러 건 가능)을 더한 매출과, 재고 원가에 출장비·부품비·인건비 등 추가 비용을 더한 원가를 반영한 현장별 이익율을 모아서 관리합니다. '추가 비용 관리' 버튼으로 이 화면에서 바로 출장비·부품비·인건비를 등록할 수 있고, 계약금액 등 그 외 항목은 '계약 현장에서 수정' 버튼으로 이동해서 처리합니다. A/S 접수 현황에서 작성한 견적서 금액은 별도 등록 없이 매출에 자동으로 +반영되어 이익율이 상승합니다.</div></div>
     </div>
     <div class="kpi-grid" id="siteMarginKpi"></div>
     <div class="card">
@@ -4263,7 +4266,7 @@ function renderSiteMarginResults(){
       <td style="text-align:right;">${_siteMarginCell(s)}</td>
       <td><div class="td-actions">
         <button class="btn btn-primary btn-sm" onclick="_openSiteExtraCosts('${s.id}')"><svg class='ic'><use href='#i-plus'/></svg> 추가 비용 관리</button>
-        <button class="btn btn-secondary btn-sm" onclick="_openEditSite('${s.id}')"><svg class='ic'><use href='#i-edit'/></svg> Site Master에서 수정</button>
+        <button class="btn btn-secondary btn-sm" onclick="_openEditSite('${s.id}')"><svg class='ic'><use href='#i-edit'/></svg> 계약 현장에서 수정</button>
       </div></td>
     </tr>`;
   }).join("");
@@ -4280,13 +4283,13 @@ function renderSiteMarginResults(){
         <div class="mc-field"><span class="mc-label">계약금액</span><span class="mc-val">${_siteContractAmountCell(s)}</span></div>
         <div class="mc-field"><span class="mc-label">재고 원가</span><span class="mc-val">${_siteCostCell(s)}</span></div>
         <div class="mc-field" style="flex-direction:column;align-items:stretch;gap:6px;"><span class="mc-label">추가 비용(출장비·부품비·인건비 등)</span>${_costItemsPanelHTML(s.extraCosts)}</div>
-        <div class="mc-field" style="flex-direction:column;align-items:stretch;gap:6px;"><span class="mc-label">Project 견적서 내역(매출 자동 +반영)</span>${_siteQuotesPanelHTML(s.name)}</div>
+        <div class="mc-field" style="flex-direction:column;align-items:stretch;gap:6px;"><span class="mc-label">A/S 접수 현황 견적서 내역(매출 자동 +반영)</span>${_siteQuotesPanelHTML(s.name)}</div>
         <div class="mc-field"><span class="mc-label">매출(이익율 계산 기준)</span><span class="mc-val">${_siteMarginRevenue(s).toLocaleString("ko-KR")}원</span></div>
         <div class="mc-field"><span class="mc-label">이익율</span><span class="mc-val">${_siteMarginCell(s)}</span></div>
       </div>
       <div class="mc-actions">
         <button class="btn btn-primary btn-sm" onclick="_openSiteExtraCosts('${s.id}')"><svg class='ic'><use href='#i-plus'/></svg> 추가 비용 관리</button>
-        <button class="btn btn-secondary btn-sm" onclick="_openEditSite('${s.id}')"><svg class='ic'><use href='#i-edit'/></svg> Site Master에서 수정</button>
+        <button class="btn btn-secondary btn-sm" onclick="_openEditSite('${s.id}')"><svg class='ic'><use href='#i-edit'/></svg> 계약 현장에서 수정</button>
       </div>
     </div>
   </div>`;}).join("");
@@ -4301,7 +4304,7 @@ _renderers.sitemargin=renderSiteMarginResults;
 /* ════════════════════════════════════════════════════════════
    현장별 마진율 화면 전용 — "추가 비용 관리" 전문 편집기
    ------------------------------------------------------------------
-   Site Master의 범용 입력 폼(costitems 필드)을 그대로 쓰는 대신, 추가
+   계약 현장의 범용 입력 폼(costitems 필드)을 그대로 쓰는 대신, 추가
    비용 관리에 특화된 전용 모달을 직접 구성한다. 제공 기능:
    - 항목별 발생일(date) 입력 — 언제 발생한 비용인지 기록
    - 카테고리별 합계 배지(출장비/부품비/인건비/기타) — 지출 구조를 한눈에 파악
@@ -4310,7 +4313,7 @@ _renderers.sitemargin=renderSiteMarginResults;
    - 금액/비고 입력 중에는 목록 전체를 다시 그리지 않고 요약·미리보기만
      갱신하여 입력 포커스가 끊기지 않도록 함(항목 추가/삭제 시에만 목록 재구성)
    저장 시 해당 현장 문서의 extraCosts 필드만 갱신하며, 계약금액 등 다른
-   항목은 Site Master에서 별도로 수정한다.
+   항목은 계약 현장에서 별도로 수정한다.
 ════════════════════════════════════════════════════════════ */
 let _extraCostEditState={site:null,items:[]};
 /* 카테고리별 소계 배지 + "저장 시 예상 이익율" 미리보기만 갱신(목록 DOM은 건드리지 않음) */
@@ -4399,12 +4402,12 @@ window._openSiteExtraCosts=id=>{
     <div class="modal-body">
       <div class="as-hint" style="margin-bottom:14px;">
         <span class="as-hint-icon"><svg class='ic'><use href='#i-bulb'/></svg></span>
-        <span>출장비·부품비·인건비 등 <strong>Inventory 재고 원가에는 포함되지 않는</strong> 이 현장의 추가 비용을 발생일·카테고리별로 등록합니다. 저장하면 이 현장의 이익율 계산에 즉시 반영됩니다. Project에서 작성한 이 현장의 견적서 금액은 입금(청구)으로 이어지는 매출이므로 원가가 아니라 <strong>매출에 자동으로 +합산</strong>되어 이익율이 상승합니다(여러 건이면 모두 합산). 계약금액·재고 원가 등 다른 항목은 Site Master에서 수정해주세요.</span>
+        <span>출장비·부품비·인건비 등 <strong>보유 재고 재고 원가에는 포함되지 않는</strong> 이 현장의 추가 비용을 발생일·카테고리별로 등록합니다. 저장하면 이 현장의 이익율 계산에 즉시 반영됩니다. A/S 접수 현황에서 작성한 이 현장의 견적서 금액은 입금(청구)으로 이어지는 매출이므로 원가가 아니라 <strong>매출에 자동으로 +합산</strong>되어 이익율이 상승합니다(여러 건이면 모두 합산). 계약금액·재고 원가 등 다른 항목은 계약 현장에서 수정해주세요.</span>
       </div>
       <div class="mc-fields" style="margin-bottom:10px;">
         <div class="mc-field"><span class="mc-label">매출(이익율 계산 기준)</span><span class="mc-val">${revenue>0?revenue.toLocaleString("ko-KR")+"원":"미입력"}</span></div>
         <div class="mc-field"><span class="mc-label">재고 원가</span><span class="mc-val">${baseCost.toLocaleString("ko-KR")}원</span></div>
-        <div class="mc-field"><span class="mc-label">Project 견적서 매출(자동 +반영)</span><span class="mc-val" style="color:var(--teal-dk);">${quoteTotal>0?`+${quoteTotal.toLocaleString("ko-KR")}원${quotes.length>1?` (${quotes.length}건)`:""}`:"0원"}</span></div>
+        <div class="mc-field"><span class="mc-label">A/S 접수 현황 견적서 매출(자동 +반영)</span><span class="mc-val" style="color:var(--teal-dk);">${quoteTotal>0?`+${quoteTotal.toLocaleString("ko-KR")}원${quotes.length>1?` (${quotes.length}건)`:""}`:"0원"}</span></div>
       </div>
       <div style="margin-bottom:16px;">${_siteQuotesPanelHTML(s.name)}</div>
       <div style="font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:8px;">카테고리별 합계</div>
@@ -4447,7 +4450,7 @@ function renderSite(){
   },{free:0,paid:0,unknown:0,soon:0});
   $content.innerHTML=`
     <div class="page-head">
-      <div><div class="page-title">Site Master</div><div class="page-subtitle">등록된 현장을 관리합니다</div></div>
+      <div><div class="page-title">계약 현장</div><div class="page-subtitle">등록된 현장을 관리합니다</div></div>
       <div class="page-actions">
         <button class="btn btn-secondary" onclick="window._openSerialScan()"><svg class='ic'><use href='#i-camera'/></svg> 시리얼 사진으로 조회</button>
         <button class="btn btn-primary" onclick="_openAddSite()">+ 현장 등록</button>
@@ -4481,7 +4484,7 @@ const PROJ_FIELDS=[
 ];
 function projFields(){return PROJ_FIELDS.map(f=>f.key==="siteName"?{...f,opts:site.map(s=>s.name).filter(Boolean)}:f);}
 window._openAddProject=()=>{
-  if(!site.length){toast("먼저 Site 메뉴에서 현장을 등록해주세요","error");return;}
+  if(!site.length){toast("먼저 계약 현장 메뉴에서 현장을 등록해주세요","error");return;}
   openModal({title:"신규 접수 등록",fields:projFields(),
     onSave:async d=>{await addDoc(collection(db,COL.tasks),{...d,status:"접수",createdAt:serverTimestamp(),completedAt:null,processTime:0});toast("접수가 등록되었습니다","success");}});
 };
@@ -4733,13 +4736,13 @@ function renderProject(){
 
   $content.innerHTML=`
     <div class="page-head">
-      <div><div class="page-title">Project 접수관리</div><div class="page-subtitle">접수된 현장 요청을 추적합니다</div></div>
+      <div><div class="page-title">A/S 접수 현황</div><div class="page-subtitle">접수된 현장 요청을 추적합니다</div></div>
       <div class="page-actions">
         <button class="btn btn-secondary" onclick="window._openProjectLedgerModal()"><svg class='ic'><use href='#i-download'/></svg> 관리대장 출력</button>
         <button class="btn btn-primary" onclick="_openAddProject()">+ 접수 등록</button>
       </div>
     </div>
-    ${!site.length?`<div class="no-sites"><svg class='ic'><use href='#i-alert'/></svg> Site 메뉴에서 먼저 현장을 등록해주세요.</div>`:""}
+    ${!site.length?`<div class="no-sites"><svg class='ic'><use href='#i-alert'/></svg> 계약 현장 메뉴에서 먼저 현장을 등록해주세요.</div>`:""}
     <div class="kpi-grid" style="grid-template-columns:repeat(6,1fr);">
       ${kpiHtml(total,"전체 접수","c-blue")}
       ${kpiHtml(done,"처리 완료","c-teal")}
@@ -4806,7 +4809,7 @@ const INVENTORY_FIELDS=[
   {key:"type",label:"타입",type:"select",opts:["디스크","실린더"],req:true,err:"타입을 선택해주세요"},
   {key:"status",label:"현황",type:"select",opts:["대체","데모","렌탈","재고","판매"],req:true,err:"현황을 선택해주세요",pair:true},
   {key:"location",label:"현위치",ph:"현재 위치 직접 입력"},
-  {key:"siteName",label:"배정 현장",type:"select",opts:[],ph:"현장 선택 시 시리얼·원가가 Site Master에 자동 합산 반영됩니다",pair:true},
+  {key:"siteName",label:"배정 현장",type:"select",opts:[],ph:"현장 선택 시 시리얼·원가가 계약 현장에 자동 합산 반영됩니다",pair:true},
   {key:"cost",label:"원가(원)",type:"number",ph:"예: 3000000",pair:true},
   {key:"purchaseDate",label:"구매일(감가상각 기준일)",type:"date",pair:true},
   {key:"usefulLifeYears",label:"내용연수(년)",type:"number",ph:"산업용 로봇 표준 5년",pair:true},
@@ -4836,16 +4839,16 @@ function _siteInventoryAgg(siteName){
   const totalCost=items.reduce((a,x)=>a+(Number(x.cost)||0),0);
   return{items,serials,totalCost,count:items.length};
 }
-/* 현장에 표시할 실제 원가 — Inventory에 배정된 재고가 있으면(1대든 2대 이상이든)
+/* 현장에 표시할 실제 원가 — 보유 재고에 배정된 재고가 있으면(1대든 2대 이상이든)
    항상 그 재고들의 원가 합산액을 우선 사용한다. Firestore에 저장된 contractCost
    값이 아직 동기화되지 않았거나 오래된 경우에도 화면에는 항상 최신 합산 금액이
-   표시되도록, 저장값에 의존하지 않고 매번 Inventory 데이터를 기준으로 재계산한다.
+   표시되도록, 저장값에 의존하지 않고 매번 보유 재고 데이터를 기준으로 재계산한다.
    배정된 재고가 하나도 없는 현장은 예외적으로 저장된 원가(수동 입력값)를 사용한다. */
 function _siteBaseCost(s){
   const agg=_siteInventoryAgg(s.name);
   return agg.count>0?agg.totalCost:(Number(s.contractCost)||0);
 }
-/* Project(접수관리)에서 작성된 견적서(quoteItems) 내역 — 해당 현장(siteName)에 연결된
+/* A/S 접수 현황에서 작성된 견적서(quoteItems) 내역 — 해당 현장(siteName)에 연결된
    접수 건들 중 견적서가 작성된 건을 건별로(견적번호·일자·제목·금액) 반환한다. 견적서
    발행 건은 실제 입금(매출)으로 이어지는 금액이므로 원가가 아니라 매출에 +반영한다.
    여러 건이 동시에 발생할 수 있으므로 합계뿐 아니라 건별 내역도 함께 제공한다. */
@@ -4859,15 +4862,15 @@ function _siteProjectQuotes(siteName){
     })
     .filter(q=>q.amount>0);
 }
-/* Project에서 작성된 이 현장의 견적서 금액 합계(건별 내역 합산) — 매출(_siteMarginRevenue)에 +반영된다. */
+/* A/S 접수 현황에서 작성된 이 현장의 견적서 금액 합계(건별 내역 합산) — 매출(_siteMarginRevenue)에 +반영된다. */
 function _siteProjectQuoteTotal(siteName){
   return _siteProjectQuotes(siteName).reduce((a,q)=>a+q.amount,0);
 }
 /* 카드/상세 화면용 — 이 현장 앞으로 작성된 견적서 건들을 견적번호·일자·금액과 함께
-   나열하는 패널(읽기 전용, 여러 건인 경우 전부 표시). 등록·수정은 Project 메뉴에서만 가능하다. */
+   나열하는 패널(읽기 전용, 여러 건인 경우 전부 표시). 등록·수정은 A/S 접수 현황 메뉴에서만 가능하다. */
 function _siteQuotesPanelHTML(siteName){
   const arr=_siteProjectQuotes(siteName);
-  if(!arr.length)return`<div class="loc-panel-empty"><svg class='ic'><use href='#i-pin'/></svg> Project에서 작성된 견적서가 없습니다</div>`;
+  if(!arr.length)return`<div class="loc-panel-empty"><svg class='ic'><use href='#i-pin'/></svg> A/S 접수 현황에서 작성된 견적서가 없습니다</div>`;
   const sorted=arr.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   const total=arr.reduce((a,r)=>a+r.amount,0);
   const rows=sorted.map(r=>`<div class="loc-panel-item">
@@ -4878,7 +4881,7 @@ function _siteQuotesPanelHTML(siteName){
 }
 /* 현장에 표시할 총 원가 = 재고 원가(_siteBaseCost) + 현장별로 등록한 "추가 비용"
    (출장비·부품비·인건비 등, extraCosts — '현장별 마진율' 메뉴에서 관리)의 합계.
-   Project 견적서 금액은 입금(매출)이므로 여기(원가)에는 포함하지 않고 매출 쪽에 반영한다.
+   A/S 접수 현황 견적서 금액은 입금(매출)이므로 여기(원가)에는 포함하지 않고 매출 쪽에 반영한다.
    이익율 계산(_siteMargin)에 사용된다. */
 function _siteDisplayCost(s){
   return _siteBaseCost(s)+_costItemsTotal(s.extraCosts);
@@ -4898,7 +4901,7 @@ function _siteCostCell(s){
   return subParts.length?`${text}<div style="font-size:10.5px;color:var(--ink-5);font-weight:400;">(${subParts.join(" · ")})</div>`:text;
 }
 
-/* 재고(Inventory)에 배정 현장(siteName)이 지정된 경우 Site Master의
+/* 재고(보유 재고)에 배정 현장(siteName)이 지정된 경우 계약 현장의
    시리얼·원가 필드에 자동 반영한다. 같은 현장에 여러 대의 재고가
    배정된 경우, 시리얼은 콤마로 나열하고 원가는 합산하여 반영한다.
    재고의 배정 현장이 변경/삭제되어도 정확히 반영되도록 이전 현장명도
@@ -4988,7 +4991,7 @@ window._toggleDepreciation=async function(id){
   }
 };
 
-window._openAddInventory=()=>openModal({title:"재고 등록",fields:invFields(),hint:"브랜드(NEO/SPARKOZ)와 시리얼을 반드시 지정해주세요. 배정 현장을 입력하면 Site Master의 시리얼·원가에 자동 합산 반영됩니다(같은 현장에 여러 대가 배정된 경우 시리얼은 나열, 원가는 합산). 구매일을 입력해두면 목록의 '감가상각 반영' 버튼으로 정액법 장부가를 자동 산출할 수 있습니다(내용연수 미입력 시 산업용 로봇 표준 5년 적용).",
+window._openAddInventory=()=>openModal({title:"재고 등록",fields:invFields(),hint:"브랜드(NEO/SPARKOZ)와 시리얼을 반드시 지정해주세요. 배정 현장을 입력하면 계약 현장의 시리얼·원가에 자동 합산 반영됩니다(같은 현장에 여러 대가 배정된 경우 시리얼은 나열, 원가는 합산). 구매일을 입력해두면 목록의 '감가상각 반영' 버튼으로 정액법 장부가를 자동 산출할 수 있습니다(내용연수 미입력 시 산업용 로봇 표준 5년 적용).",
   onSave:async d=>{
     await addDoc(collection(db,COL.inventory),{...d,usageHistory:[],repairs:[],createdAt:serverTimestamp()});
     const synced=await _syncSiteFromInventory(d.siteName);
@@ -5359,7 +5362,7 @@ function renderInventory(){
 
   $content.innerHTML=`
     <div class="page-head">
-      <div><div class="page-title">재고 현황</div><div class="page-subtitle">브랜드(NEO/SPARKOZ)별 재고와 시리얼별 사용 이력을 관리합니다</div></div>
+      <div><div class="page-title">보유 재고</div><div class="page-subtitle">브랜드(NEO/SPARKOZ)별 재고와 시리얼별 사용 이력을 관리합니다</div></div>
       <div class="page-actions"><button class="btn btn-primary" onclick="_openAddInventory()">+ 재고 등록</button></div>
     </div>
     <div class="kpi-grid">
@@ -5497,7 +5500,7 @@ function renderErrorCode(){
     <div class="card">
       <div class="card-body" style="font-size:12.5px;color:var(--ink-4);display:flex;align-items:center;gap:8px;">
         <span style="font-size:16px;"><svg class='ic'><use href='#i-bulb'/></svg></span>
-        <span>Project → <svg class='ic'><use href='#i-folder'/></svg> 상세 → AS 이력카드의 <strong>원인 분석</strong> 탭에서 브랜드와 에러코드를 입력하고 "<svg class='ic'><use href='#i-search'/></svg> 조치법" 버튼을 누르면 여기 등록된 조치방법이 바로 표시됩니다.</span>
+        <span>A/S 접수 현황 → <svg class='ic'><use href='#i-folder'/></svg> 상세 → AS 이력카드의 <strong>원인 분석</strong> 탭에서 브랜드와 에러코드를 입력하고 "<svg class='ic'><use href='#i-search'/></svg> 조치법" 버튼을 누르면 여기 등록된 조치방법이 바로 표시됩니다.</span>
       </div>
     </div>`;
   renderErrorCodeResults();
@@ -5526,7 +5529,7 @@ const MANUAL_FIELDS=[
 
 /* ── 지원사이트 CRUD ── */
 window._openAddSupportSite=()=>openModal({title:"지원사이트 등록",fields:SUPPORT_SITE_FIELDS,
-  hint:"NEO/SPARKOZ 브랜드별 기술 문의·제품 문제 접수 사이트 주소를 등록하면 기술지원 메뉴에서 바로 접속할 수 있습니다.",
+  hint:"NEO/SPARKOZ 브랜드별 기술 문의·제품 문제 접수 사이트 주소를 등록하면 기타 사항 메뉴에서 바로 접속할 수 있습니다.",
   onSave:async d=>{await addDoc(collection(db,COL.supportSites),{...d,createdAt:serverTimestamp()});toast("지원사이트가 등록되었습니다","success");}});
 window._openEditSupportSite=id=>{
   const s=supportSites.find(x=>x.id===id);if(!s)return;
@@ -5541,7 +5544,7 @@ window._deleteSupportSite=async id=>{
 
 /* ── 매뉴얼 CRUD ── */
 window._openAddManual=()=>openModal({title:"매뉴얼 등록",fields:MANUAL_FIELDS,
-  hint:"브랜드별 매뉴얼을 등록해두면 기술지원 메뉴에서 바로 열람하거나 외부 링크로 확인할 수 있습니다. (파일은 다운로드되지 않고 시스템 내에서만 열람됩니다)",
+  hint:"브랜드별 매뉴얼을 등록해두면 기타 사항 메뉴에서 바로 열람하거나 외부 링크로 확인할 수 있습니다. (파일은 다운로드되지 않고 시스템 내에서만 열람됩니다)",
   onSave:async d=>{await addDoc(collection(db,COL.manuals),{...d,createdAt:serverTimestamp()});toast("매뉴얼이 등록되었습니다","success");}});
 window._openEditManual=id=>{
   const m=manuals.find(x=>x.id===id);if(!m)return;
@@ -5794,7 +5797,7 @@ function renderSupport(){
 
   $content.innerHTML=`
     <div class="page-head">
-      <div><div class="page-title">기술지원</div><div class="page-subtitle">NEO / SPARKOZ 브랜드별 기술 문의·제품 문제 접수 사이트, 매뉴얼, 제품 관리자 정보를 관리합니다</div></div>
+      <div><div class="page-title">기타 사항</div><div class="page-subtitle">NEO / SPARKOZ 브랜드별 기술 문의·제품 문제 접수 사이트, 매뉴얼, 제품 관리자 정보를 관리합니다</div></div>
       <div class="page-actions">
         <button class="btn btn-secondary" onclick="_openAddSupportSite()">+ 지원사이트 등록</button>
         <button class="btn btn-secondary" onclick="_openAddManual()">+ 매뉴얼 등록</button>
@@ -5845,7 +5848,7 @@ const ISSUE_FIELDS=[
 ];
 function issueFields(){return ISSUE_FIELDS.map(f=>f.key==="siteName"?{...f,opts:site.map(s=>s.name).filter(Boolean)}:f);}
 window._openAddIssue=()=>{
-  if(!site.length){toast("먼저 Site 메뉴에서 현장을 등록해주세요","error");return;}
+  if(!site.length){toast("먼저 계약 현장 메뉴에서 현장을 등록해주세요","error");return;}
   openModal({title:"이슈 등록",fields:issueFields(),
     onSave:async d=>{await addDoc(collection(db,COL.issues),{...d,status:"New",createdAt:serverTimestamp()});toast("이슈가 등록되었습니다","success");}});
 };
@@ -5896,7 +5899,7 @@ function renderIssue(){
       <div><div class="page-title">Issues</div><div class="page-subtitle">현장 이슈를 등록하고 추적합니다</div></div>
       <div class="page-actions"><button class="btn btn-primary" onclick="_openAddIssue()">+ 이슈 등록</button></div>
     </div>
-    ${!site.length?`<div class="no-sites"><svg class='ic'><use href='#i-alert'/></svg> Site 메뉴에서 먼저 현장을 등록해주세요.</div>`:""}
+    ${!site.length?`<div class="no-sites"><svg class='ic'><use href='#i-alert'/></svg> 계약 현장 메뉴에서 먼저 현장을 등록해주세요.</div>`:""}
     <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);">
       ${kpiHtml(total,"전체 이슈","c-violet")}${kpiHtml(open,"진행 중","c-amber")}
       ${kpiHtml(closed,"종결","c-teal")}${kpiHtml(rate+"%","종결률","c-blue")}
@@ -6282,7 +6285,7 @@ function computeModelMTTR(periodData){
    NEO / SPARKOZ 브랜드(modelSeries)별 · 장비모델(equipModel)별 MTBF
    MTBF = 총 운전시간 ÷ 고장횟수
    - 고장횟수: 해당 모델의 전체 AS 접수 건수(전체 누적 데이터 기준, 기간 탭과 무관)
-   - 총 운전시간: 해당 모델이 설치된 각 현장의 계약 시작일(Site Master의 contractStart,
+   - 총 운전시간: 해당 모델이 설치된 각 현장의 계약 시작일(계약 현장의 contractStart,
      설비 가동 개시 시점으로 간주)부터 현재까지 경과한 시간을 현장별로 합산한 값.
      동일 현장은 1회만 집계하며, 계약 시작일이 없는 현장은 운전시간 산출에서 제외된다.
    ════════════════════════════════════ */
@@ -6324,11 +6327,11 @@ function computeModelMTBF(){
 }
 
 /* ════════════════════════════════════════════════════════════
-   Inventory "수리 관리" 이력 기반 실측 신뢰성 지표
+   보유 재고 "수리 관리" 이력 기반 실측 신뢰성 지표
    ------------------------------------------------------------
    기존 MTTR/MTBF는 AS이력카드(현장 접수 티켓)의 정성적 입력값(실제
    소요시간 드롭다운, 현장별 접수 간격)을 기반으로 산출되는 반면,
-   이 함수는 Inventory 재고관리의 "수리 관리"에 실제로 기록된
+   이 함수는 보유 재고 재고관리의 "수리 관리"에 실제로 기록된
    접수일(openDate)·완료일(closeDate)·원인구분(causeType)을 그대로
    사용해 장비 단위로 더 직접적인(실측) 지표를 산출한다.
    - 실측 MTTR(일): 완료된 수리건의 (완료일-접수일) 평균
@@ -6413,7 +6416,7 @@ function computeQualityWatchlist(modelMTTR,modelMTBF,limit=5){
 
 /* ════════════════════════════════════
    수익성 분석 공통 헬퍼
-   - 계약(판매·렌탈·유지보수) 매출/원가는 Site Master의 계약금액(contractAmount)·원가(contractCost)를 사용
+   - 계약(판매·렌탈·유지보수) 매출/원가는 계약 현장의 계약금액(contractAmount)·원가(contractCost)를 사용
    - AS 매출은 유상 견적(quoteItems) 청구총액, AS 원가는 AS 이력카드에 입력한 인건비·출장비·부품비·물류비 합계를 사용
    - 전체 누적(전 기간) 데이터를 기준으로 산출한다 (계약은 1회성 이벤트라 기간 탭과 분리)
    ════════════════════════════════════ */
@@ -6452,7 +6455,7 @@ function rentalContractTotal(s){
   return monthly*months;
 }
 /* 이익율 계산에 사용할 매출 — 렌탈은 rentalContractTotal()(계약금액×유지보수기간)을,
-   그 외 계약방식은 계약금액을 그대로 매출로 사용한다. 보증금과, Project(접수관리)에서
+   그 외 계약방식은 계약금액을 그대로 매출로 사용한다. 보증금과, A/S 접수 현황에서
    이 현장 앞으로 발행된 견적서 금액(_siteProjectQuoteTotal — 입금(청구)으로 이어지는
    금액이므로 원가가 아니라 매출에 +반영)도 함께 더한다. */
 function _siteMarginRevenue(s){
@@ -6471,7 +6474,7 @@ function _siteContractAmountCell(s){
 }
 /* 현장의 계약 누적 매출 — 렌탈은 (월 이용료 × 누적 청구 개월 수), 그 외 계약은 계약금액을 그대로 1회성 매출로 산정
    ※ 이 값은 "렌탈 현장별 누적 매출 상세"·"계약 유형별 수익성"·"고객사별 손익 분석"처럼
-     지금까지 실제로 청구된 누적 매출을 추적하는 화면에 사용된다. Site Master의
+     지금까지 실제로 청구된 누적 매출을 추적하는 화면에 사용된다. 계약 현장의
      "이익율"은 계약 전체 기간 기준 총액(rentalContractTotal)을 사용하므로 이 값과는
      다르다(용도가 다름: 누적 실적 vs 계약 전체 기준 수익성). */
 function siteAccruedRevenue(s){
@@ -6480,11 +6483,11 @@ function siteAccruedRevenue(s){
   return amt;
 }
 /* 현장 이익율(%) — (매출-원가)/매출×100. 매출은 [렌탈: 계약금액(월 이용료)×유지보수기간으로
-   산출한 "렌탈 계약 총액", 그 외: 계약금액] + 보증금(deposit, 있는 경우) + Project에서
+   산출한 "렌탈 계약 총액", 그 외: 계약금액] + 보증금(deposit, 있는 경우) + A/S 접수 현황에서
    작성된 이 현장의 견적서 금액(_siteProjectQuoteTotal, 입금·청구로 이어지는 매출이므로
    이익율이 상승하는 방향으로 반영)으로 계산한다. 보증금은 계약 종료 시 반환되는
    예치금이지만, 계약 기간 동안 실제로 입금되어 자금으로 운용되는 금액이므로 이익율
-   산정 시 매출에 포함한다. 원가는 Inventory 연동 원가(_siteDisplayCost, 재고 원가 +
+   산정 시 매출에 포함한다. 원가는 보유 재고 연동 원가(_siteDisplayCost, 재고 원가 +
    출장비·부품비·인건비 등 추가 비용)를 사용한다. 매출이 0이면(계약금액·보증금·견적서
    매출 모두 미입력, 렌탈인데 유지보수기간 미입력 등) 계산할 수 없으므로 null을 반환한다. */
 function _siteMargin(s){
@@ -6560,7 +6563,7 @@ function computeRentalAccrualDetail(){
 
 /* ════════════════════════════════════
    4-2) 직원 인건비 관리
-   - Site Master/AS 이력카드와 별개로, 회사 소속 직원의 인건비를 등록·관리한다.
+   - 계약 현장/AS 이력카드와 별개로, 회사 소속 직원의 인건비를 등록·관리한다.
    - [설계 변경] 기존에는 "월 급여(고정값) × 재직개월수"로 인건비를 추정했으나,
      실제 급여대장(엑셀)에는 승급·상여금 반영으로 달마다 실지급액이 다르다.
      → 이제는 employeePayroll 컬렉션에 "연/월/성명별 실 지급액(기본급+상여금)"을
@@ -6873,7 +6876,7 @@ function computePeriodProfitability(mode){
   const map={};
   const ensure=k=>{if(!map[k])map[k]={key:k,contractRevenue:0,rentalRevenue:0,asRevenue:0,contractCost:0,asCost:0,laborCost:0,staffLaborCost:0};return map[k];};
 
-  // ── 매출: 현장(Site Master)의 계약 정보를 기준으로 집계 (기존과 동일) ──
+  // ── 매출: 현장(계약 현장)의 계약 정보를 기준으로 집계 (기존과 동일) ──
   site.forEach(s=>{
     if(_isStockSite(s))return; // 창고성 재고 현장은 실제 계약이 아니므로 매출 없음
     const start=toDate(s.contractStart);
@@ -6898,28 +6901,28 @@ function computePeriodProfitability(mode){
     }
   });
 
-  /* ── 제품원가: Inventory 전 품목을 "정확히 1회씩" 빠짐없이 집계한다 ──
+  /* ── 제품원가: 보유 재고 전 품목을 "정확히 1회씩" 빠짐없이 집계한다 ──
      [버그 수정①] 기존에는 현장(Site) 단위로 배정된 재고 원가를 합산해 그
      현장의 계약시작일 한 시점에만 반영했기 때문에, ①계약시작일이 아직
      입력되지 않은 현장, ②배정 현장명이 실제 Site 문서와 매칭되지 않는
      재고(현장명 오타·현장 삭제 등), ③"재고" 창고 현장에 배정됐지만 구매일이
-     없는 재고가 모두 원가 집계에서 누락되었다. 그 결과 Inventory 페이지의
+     없는 재고가 모두 원가 집계에서 누락되었다. 그 결과 보유 재고 페이지의
      "자산 장부가 총액"과 이 화면의 "제품 원가 합계"가 서로 달라지는 문제가
      있었다(예: 자산 장부가 총액 1,792,038,590원 ≠ 제품 원가 합계 1,602,539,098원).
      [버그 수정②] 배정 현장의 계약시작일을 귀속 시점으로 우선 사용하던 방식은,
-     Inventory 페이지의 "구매년도별 재고 수량"(품목의 구매일 기준 연도 분포)과
+     보유 재고 페이지의 "구매년도별 재고 수량"(품목의 구매일 기준 연도 분포)과
      이 화면의 "제품 원가" 연도별 분포가 서로 어긋나 보이는 문제가 있었다.
-     → 이제는 Inventory에 등록된 구매일(purchaseDate)을 귀속 시점의 기준으로
-       통일해, Inventory 페이지의 구매년도별 재고 수량 분포와 이 화면의
+     → 이제는 보유 재고에 등록된 구매일(purchaseDate)을 귀속 시점의 기준으로
+       통일해, 보유 재고 페이지의 구매년도별 재고 수량 분포와 이 화면의
        연도별/월별 제품 원가 분포가 항상 일치하도록 한다.
        귀속 시점(우선순위)은 다음과 같다:
-       ① 품목의 구매일(purchaseDate) — Inventory "구매년도별 재고 수량"과 동일 기준
-       ② 구매일이 없으면(Inventory에서도 "미상"으로 분류되는 품목) → 품목 등록일(createdAt)
+       ① 품목의 구매일(purchaseDate) — 보유 재고 "구매년도별 재고 수량"과 동일 기준
+       ② 구매일이 없으면(보유 재고에서도 "미상"으로 분류되는 품목) → 품목 등록일(createdAt)
        ③ 그마저 없으면(극히 예외적인 경우) → 오늘 날짜
-     Inventory의 모든 품목을 순회하며 품목별로 정확히 1회씩만 원가를 집계하므로
-     어떤 경우에도 품목이 누락되지 않고, 총 합계는 항상 Inventory 페이지의
+     보유 재고의 모든 품목을 순회하며 품목별로 정확히 1회씩만 원가를 집계하므로
+     어떤 경우에도 품목이 누락되지 않고, 총 합계는 항상 보유 재고 페이지의
      "자산 장부가 총액"과 일치한다. 감가상각이 반영 중인 품목은 원가 대신
-     현재 장부가(book value)를 사용해 Inventory 페이지 계산 방식과 동일하게 맞춘다. */
+     현재 장부가(book value)를 사용해 보유 재고 페이지 계산 방식과 동일하게 맞춘다. */
   const invItemCost=it=>{
     const raw=Number(it.cost)||0;
     if(raw<=0)return 0;
@@ -6965,7 +6968,7 @@ function computePeriodProfitability(mode){
 
   return Object.values(map).map(m=>{
     const revenue=m.contractRevenue+m.rentalRevenue+m.asRevenue;
-    // 총 원가 = 계약원가(Inventory 연동) + 직원 인건비(기본급+상여금 실적)만 반영한다.
+    // 총 원가 = 계약원가(보유 재고 연동) + 직원 인건비(기본급+상여금 실적)만 반영한다.
     // ※ AS원가(부품비·물류비·출장비, m.asCost)와 AS 건별 인건비(m.laborCost)는
     //    총 원가 계산에서 제외한다. AS 건별 인건비는 담당 직원의 급여로 이미
     //    staffLaborCost에 반영되어 있어 이중 계상을 막기 위함이고, AS원가(부품비·
@@ -7349,8 +7352,8 @@ function renderStatQualitySection(){
       ${modelMTBF.map(modelMTBFTableHtml).join("")}
     </div>
     <div style="margin-top:22px;padding-top:18px;border-top:2px solid var(--rose-lt);">
-      <div class="card-title" style="font-size:13px;margin-bottom:2px;"><svg class='ic'><use href='#i-tool'/></svg> Inventory 수리 이력 기반 <span style="color:var(--rose);">실측</span> 신뢰성 지표 <span style="font-weight:400;color:var(--ink-5);">("수리 중" 재고 자동 연동)</span></div>
-      <div style="font-size:11px;color:var(--ink-5);margin-bottom:14px;">위 MTTR·MTBF는 AS이력카드의 정성적 입력(드롭다운 소요시간·현장 접수 간격) 기준이며, 아래 지표는 Inventory &gt; 수리 관리에 기록된 실제 접수일·완료일을 그대로 사용한 <strong>실측값</strong>입니다. 두 지표를 함께 보면 서로 교차검증할 수 있습니다.</div>
+      <div class="card-title" style="font-size:13px;margin-bottom:2px;"><svg class='ic'><use href='#i-tool'/></svg> 보유 재고 수리 이력 기반 <span style="color:var(--rose);">실측</span> 신뢰성 지표 <span style="font-weight:400;color:var(--ink-5);">("수리 중" 재고 자동 연동)</span></div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:14px;">위 MTTR·MTBF는 AS이력카드의 정성적 입력(드롭다운 소요시간·현장 접수 간격) 기준이며, 아래 지표는 보유 재고 &gt; 수리 관리에 기록된 실제 접수일·완료일을 그대로 사용한 <strong>실측값</strong>입니다. 두 지표를 함께 보면 서로 교차검증할 수 있습니다.</div>
       <div class="qkpi-grid">
         <div class="qkpi-card q-mttr">
           <div class="qkpi-label"><svg class='ic'><use href='#i-clock'/></svg> 실측 MTTR (수리이력)</div>
@@ -7383,7 +7386,7 @@ function renderStatQualitySection(){
           <table class="stat-mini-table"><thead><tr><th>브랜드</th><th style="text-align:right;">완료 수리</th><th style="text-align:right;">평균 소요일</th></tr></thead><tbody>
             ${inv.brandBreakdown.map(b=>`<tr><td>${esc(b.brand)}</td><td style="text-align:right;">${b.repairCount}건</td><td style="text-align:right;font-weight:700;color:${b.avgDays!==null?'var(--rose)':'var(--ink-5)'};">${b.avgDays!==null?b.avgDays+"일":"-"}</td></tr>`).join("")}
           </tbody></table>
-          <div class="chart-note" style="margin-top:10px;">Inventory &gt; 수리 관리에서 "수리 접수" 시 원인 구분을 함께 입력하면, 이 화면의 원인유형 분포와 주간업무보고의 고장/증상 내역이 자동으로 갱신됩니다.</div>
+          <div class="chart-note" style="margin-top:10px;">보유 재고 &gt; 수리 관리에서 "수리 접수" 시 원인 구분을 함께 입력하면, 이 화면의 원인유형 분포와 주간업무보고의 고장/증상 내역이 자동으로 갱신됩니다.</div>
         </div>
       </div>
     </div>`;
@@ -7437,7 +7440,7 @@ function renderStatModelSection(){
       </div>${rows}
     </div>
     <div class="mc-list">${cards}</div>
-    <div class="chart-note">모델정보 미입력 건은 브랜드계열로 대체 집계됩니다. 설치 대수(모집단) 정보가 없어 "불량률"은 전체 접수 건 대비 모델별 비중으로 산출했습니다 — Inventory에 모델별 설치 대수를 등록하면 정확한 고장률(건수/설치대수)로 고도화할 수 있습니다.</div>`;
+    <div class="chart-note">모델정보 미입력 건은 브랜드계열로 대체 집계됩니다. 설치 대수(모집단) 정보가 없어 "불량률"은 전체 접수 건 대비 모델별 비중으로 산출했습니다 — 보유 재고에 모델별 설치 대수를 등록하면 정확한 고장률(건수/설치대수)로 고도화할 수 있습니다.</div>`;
 }
 
 function renderStatCauseSection(){
@@ -7643,7 +7646,7 @@ function renderStatContractTypeSection(){
   const el=document.getElementById("statContractTypeBody");if(!el)return;
   const rows=computeContractTypeProfit();
   if(!rows.length||rows.every(r=>r.revenue===0&&r.cost===0)){
-    el.innerHTML=empty("<svg class='ic'><use href='#i-file'/></svg>","계약 데이터가 없습니다","Site Master에서 계약금액(매출)·원가를 입력하면 유형별 수익성이 자동 산출됩니다");return;
+    el.innerHTML=empty("<svg class='ic'><use href='#i-file'/></svg>","계약 데이터가 없습니다","계약 현장에서 계약금액(매출)·원가를 입력하면 유형별 수익성이 자동 산출됩니다");return;
   }
   const totalRevenue=rows.reduce((a,r)=>a+r.revenue,0);
   const totalCost=rows.reduce((a,r)=>a+r.cost,0);
@@ -7683,14 +7686,14 @@ function renderStatContractTypeSection(){
       <tbody>${tbody}</tbody>
     </table></div>
     <div class="mc-list">${cards}</div>
-    <div class="chart-note">전체 누적(Site Master) 계약 데이터 기준입니다. 렌탈 계약은 계약금액(매출) 필드에 입력된 월 이용료에, 계약 시작일 이후 청구된 개월 수를 곱한 누적 청구액으로 매출을 산정합니다. 파란 막대는 매출, 빨간 막대는 원가를 나타내며, 두 막대 간 간격이 클수록 해당 계약 유형의 수익성이 좋습니다.</div>`;
+    <div class="chart-note">전체 누적(계약 현장) 계약 데이터 기준입니다. 렌탈 계약은 계약금액(매출) 필드에 입력된 월 이용료에, 계약 시작일 이후 청구된 개월 수를 곱한 누적 청구액으로 매출을 산정합니다. 파란 막대는 매출, 빨간 막대는 원가를 나타내며, 두 막대 간 간격이 클수록 해당 계약 유형의 수익성이 좋습니다.</div>`;
 }
 
 /* ①-1 렌탈 현장별 누적 매출 상세 — 월 이용료 × 청구 개월 수 산정 근거 노출 */
 function renderStatRentalAccrualSection(){
   const el=document.getElementById("statRentalAccrualBody");if(!el)return;
   const rows=computeRentalAccrualDetail();
-  if(!rows.length){el.innerHTML=empty("<svg class='ic'><use href='#i-home'/></svg>","등록된 렌탈 현장이 없습니다","Site Master에서 계약 방식을 렌탈로 등록하면 월 이용료 기준 누적 매출이 자동 산정됩니다");return;}
+  if(!rows.length){el.innerHTML=empty("<svg class='ic'><use href='#i-home'/></svg>","등록된 렌탈 현장이 없습니다","계약 현장에서 계약 방식을 렌탈로 등록하면 월 이용료 기준 누적 매출이 자동 산정됩니다");return;}
   const totalAccrued=rows.reduce((a,r)=>a+r.accrued,0);
   const totalMonthly=rows.reduce((a,r)=>a+r.monthly,0);
   const totalDeposit=rows.reduce((a,r)=>a+r.deposit,0);
@@ -7744,7 +7747,7 @@ function renderStatPeriodProfitSection(){
   const totalRevenue=rows.reduce((a,r)=>a+r.revenue,0);
   const totalCost=rows.reduce((a,r)=>a+r.cost,0);
   const totalStaffLabor=rows.reduce((a,r)=>a+r.staffLaborCost,0);
-  const totalProductCost=rows.reduce((a,r)=>a+r.contractCost,0); // 제품 원가 합계(Site Master↔Inventory 연동, 재고 창고 현장은 구매일 기준 반영)
+  const totalProductCost=rows.reduce((a,r)=>a+r.contractCost,0); // 제품 원가 합계(계약 현장↔보유 재고 연동, 재고 창고 현장은 구매일 기준 반영)
   const totalProfit=totalRevenue-totalCost;
   const tbody=rows.map(r=>`<tr>
     <td style="font-weight:700;">${profitPeriodLabel(profitPeriodMode,r.key)}</td>
@@ -7798,7 +7801,7 @@ function renderStatPeriodProfitSection(){
     </table></div>
     <div class="mc-list">${cards}</div>
     <div class="chart-note">렌탈 매출은 계약 시작월부터 매월 월 이용료가 해당 기간에 누적 반영됩니다. 판매·신규 등 1회성 계약 매출·원가는 계약 시작일이 속한 기간에 전액 반영됩니다. AS 매출은 견적일(청구 시점) 기준으로 집계됩니다. 직원 인건비는 "직원 인건비 관리"의 월별 실 지급 내역(기본급+상여금 실적, 미기록 월은 현재 등록 급여로 추정)을 매월 누적한 금액입니다.
-      <br/>※ <strong>총 원가 = 직원 인건비 + 제품 원가</strong>입니다. 제품 원가는 Inventory에 등록된 재고 전 품목을 하나도 빠짐없이 정확히 1회씩 집계한 금액으로, Inventory 페이지의 "자산 장부가 총액"과 항상 일치합니다. 품목별 귀속 시점은 <strong>① 품목의 구매일(Inventory "구매년도별 재고 수량"과 동일 기준)</strong>, ② 구매일이 없으면 품목 등록일 순으로 적용되어, 이 표의 연도별/월별 제품 원가 분포가 Inventory 페이지의 구매년도별 분포와 항상 일치합니다. 감가상각이 반영 중인 품목은 원가 대신 현재 장부가를 사용합니다. 퇴직금은 자동으로 계산·반영되지 않습니다.
+      <br/>※ <strong>총 원가 = 직원 인건비 + 제품 원가</strong>입니다. 제품 원가는 보유 재고에 등록된 재고 전 품목을 하나도 빠짐없이 정확히 1회씩 집계한 금액으로, 보유 재고 페이지의 "자산 장부가 총액"과 항상 일치합니다. 품목별 귀속 시점은 <strong>① 품목의 구매일(보유 재고 "구매년도별 재고 수량"과 동일 기준)</strong>, ② 구매일이 없으면 품목 등록일 순으로 적용되어, 이 표의 연도별/월별 제품 원가 분포가 보유 재고 페이지의 구매년도별 분포와 항상 일치합니다. 감가상각이 반영 중인 품목은 원가 대신 현재 장부가를 사용합니다. 퇴직금은 자동으로 계산·반영되지 않습니다.
       <br/>※ 현장명이 "재고"인 창고성 현장(아직 배치되지 않은 재고를 임시로 모아두는 용도)은 실제 계약이 아니므로 매출로 반영하지 않으며, 배정된 재고 각 품목은 위 귀속 시점 규칙에 따라 원가만 반영됩니다.
       <br/>※ AS 이력카드에 건별로 입력하는 <strong>AS 원가(부품비·물류비·출장비·인건비)는 이 표의 총 원가 계산에서 제외</strong>됩니다(AS 인건비는 직원 인건비에 이미 포함되는 항목이라 이중 계상 방지 차원, AS 부품비·물류비·출장비는 현장 계약원가·인건비와 별도로 관리하기 위함). AS 원가 상세는 아래 "AS 원가 구조 분석" 섹션에서 확인할 수 있습니다.</div>`;
 }
@@ -7807,7 +7810,7 @@ function renderStatPeriodProfitSection(){
 function renderStatCustomerProfitSection(){
   const el=document.getElementById("statCustomerProfitBody");if(!el)return;
   const rows=computeCustomerProfit().filter(r=>r.revenue>0||r.asCost>0);
-  if(!rows.length){el.innerHTML=empty("<svg class='ic'><use href='#i-building2'/></svg>","고객사 손익 데이터가 없습니다","Site Master에 계약금액을, AS 이력카드에 원가를 입력하면 자동 산출됩니다");return;}
+  if(!rows.length){el.innerHTML=empty("<svg class='ic'><use href='#i-building2'/></svg>","고객사 손익 데이터가 없습니다","계약 현장에 계약금액을, AS 이력카드에 원가를 입력하면 자동 산출됩니다");return;}
   const maxVal=Math.max(...rows.map(r=>Math.max(r.revenue,r.asCost)),1);
   const best=rows.slice().sort((a,b)=>b.profit-a.profit)[0];
   const worst=rows.slice().sort((a,b)=>a.profit-b.profit)[0];
@@ -7844,7 +7847,7 @@ function renderStatCustomerProfitSection(){
       <tbody>${tbody}</tbody>
     </table></div>
     <div class="mc-list">${cards}</div>
-    <div class="chart-note">매출 = 계약금액(Site Master) + AS 유상 청구액(견적서 합계), AS 비용 = AS 이력카드에 입력한 인건비·출장비·부품비·물류비 합계. 순이익 = 매출 - AS 비용. 전체 누적 데이터 기준입니다.</div>`;
+    <div class="chart-note">매출 = 계약금액(계약 현장) + AS 유상 청구액(견적서 합계), AS 비용 = AS 이력카드에 입력한 인건비·출장비·부품비·물류비 합계. 순이익 = 매출 - AS 비용. 전체 누적 데이터 기준입니다.</div>`;
 }
 
 /* ③ AS 원가 구조 분석 — 인건비/출장비/부품비/물류비 구성비 + 원가 절감 포인트 */
@@ -8036,9 +8039,9 @@ window._exportStatisticsExcel=function(){
     ws7["!cols"]=[{wch:26},{wch:16},{wch:14},{wch:16},{wch:16},{wch:12}];
     XLSX.utils.book_append_sheet(wb,ws7,"품질지표");
 
-    /* ── Sheet 7b: Inventory 수리 이력 기반 실측 신뢰성 지표 ── */
+    /* ── Sheet 7b: 보유 재고 수리 이력 기반 실측 신뢰성 지표 ── */
     const s7b=[
-      ["Inventory 수리 이력 기반 실측 신뢰성 지표"],
+      ["보유 재고 수리 이력 기반 실측 신뢰성 지표"],
       [`생성일: ${todayStr}`,"전체 재고 누적 데이터 기준(기간 탭과 무관)"],
       ["AS이력카드의 정성적 입력이 아닌, 재고관리 '수리 관리'의 실제 접수일·완료일을 그대로 사용한 실측값입니다."],
       [],
@@ -8074,7 +8077,7 @@ window._exportStatisticsExcel=function(){
 
     /* ── Sheet 9: 계약 유형별 수익성 ── */
     const s9=[
-      ["계약 유형별 수익성 (전체 누적 · Site Master 기준)"],
+      ["계약 유형별 수익성 (전체 누적 · 계약 현장 기준)"],
       [`생성일: ${todayStr}`],
       [],
       ["계약 유형","건수","매출(원)","원가(원)","이익(원)","이익률(%)"],
@@ -8294,7 +8297,7 @@ function renderProfitability(){
     `<button class="stat-tab${statPeriod===p?" stat-tab-active":""}" data-period="${p}" onclick="_setStatPeriod('${p}')">${l}</button>`).join("");
   $content.innerHTML=`
     <div class="page-head">
-      <div><div class="page-title">수익성 분석</div><div class="page-subtitle">Site Master 계약금액·원가, AS 이력카드 원가(건별 인건비 포함), 직원 인건비(월 급여) 입력을 기반으로 기간별·계약유형별·고객사별 수익성과 AS 원가 구조를 종합 분석합니다 (특별한 언급이 없는 한 전체 누적 데이터 기준)</div></div>
+      <div><div class="page-title">수익성 분석</div><div class="page-subtitle">계약 현장 계약금액·원가, AS 이력카드 원가(건별 인건비 포함), 직원 인건비(월 급여) 입력을 기반으로 기간별·계약유형별·고객사별 수익성과 AS 원가 구조를 종합 분석합니다 (특별한 언급이 없는 한 전체 누적 데이터 기준)</div></div>
       <div class="page-actions"><button class="btn btn-secondary" id="statExportBtn" onclick="window._exportStatisticsExcel()"><svg class='ic'><use href='#i-download'/></svg> 엑셀 다운로드</button></div>
     </div>
     <div class="as-hint" style="margin-bottom:16px;">
@@ -8314,7 +8317,7 @@ function renderProfitability(){
     <div class="card" style="margin-bottom:16px;">
       <div class="card-header">
         <div class="card-title"><svg class='ic'><use href='#i-file'/></svg> 계약 유형별 수익성 (판매·렌탈·유지보수)</div>
-        <div style="font-size:11.5px;color:var(--ink-5);">전체 누적 · Site Master 기준</div>
+        <div style="font-size:11.5px;color:var(--ink-5);">전체 누적 · 계약 현장 기준</div>
       </div>
       <div class="card-body" id="statContractTypeBody"></div>
     </div>
@@ -8356,7 +8359,7 @@ function renderProfitability(){
    ────────────────────────────────────────────────────────────
    당사(Sungju Comtech Co., Ltd)가 체결한 두 건의 국가 총판(National/
    International Distributor) 계약서상 재고·판매 관련 주요 의무 조항을
-   Inventory / Site Master 데이터로 자동 대사(對査)하여 참고용으로 보여줍니다.
+   보유 재고 / 계약 현장 데이터로 자동 대사(對査)하여 참고용으로 보여줍니다.
      [SPARKOZ] Sparkoz National Distributor Agreement
        - 체결일 2024-05-02 · 존속기간 3년(자동갱신 없음, 서면 갱신 필요 §3.2)
        - §4.4.1 데모 로봇: 체결일로부터 90일 이내 구매(TN70 최대 2대, TN10 최대 2대)
@@ -8454,10 +8457,10 @@ function computeAvidbotsCompliance(){
     renewal:{autoRenew:AVIDBOTS_AGREEMENT.autoRenew,noticeDays:AVIDBOTS_AGREEMENT.terminationNoticeDays}};
 }
 /* ── 제품 표준보증(Standard Warranty) 이행 현황 ──────────────────────────
-   [역할 분리] 장비 단위 원장 관리(구매일·감가상각·개별 보증 조회)는 Inventory에서,
+   [역할 분리] 장비 단위 원장 관리(구매일·감가상각·개별 보증 조회)는 보유 재고에서,
    회사 차원의 "보증기간 내 무상 부품제공" 계약 의무 이행 여부(§3.2.5 Sparkoz /
    Avidbots Schedule C 준용)를 총판 계약 단위로 한눈에 대사하는 것은 본(계약이행
-   현황) 화면에서 담당하도록 구분한다. 계산 기준은 항상 Inventory에 등록된
+   현황) 화면에서 담당하도록 구분한다. 계산 기준은 항상 보유 재고에 등록된
    구매일(purchaseDate)·보증시작일(warrantyStartDate)이며, 본 함수는 그 원장
    데이터를 판매·렌탈 상태 기준으로 집계만 수행한다(별도 계약 데이터를 사용하지
    않음 — 장비 현황과 계약 현황의 판단 기준을 일치시키기 위함). */
@@ -8492,7 +8495,7 @@ function renderCompliance(){
   const modelRow=(brand,label,d)=>`<tr><td style="font-weight:600;">${esc(brand)} ${esc(label)}</td><td class="num">${d.free+d.paid+d.unknown}대</td><td class="num" style="color:var(--teal-dk);">${d.free}</td><td class="num" style="color:var(--rose);">${d.paid}</td><td class="num" style="color:var(--ink-5);">${d.unknown}</td></tr>`;
   $content.innerHTML=`
     <div class="page-head">
-      <div><div class="page-title">계약 이행 현황</div><div class="page-subtitle">Sparkoz National Distributor Agreement(2024-05-02) 및 Avidbots International Distributor Agreement(2020-11-01) 원문상 재고·판매 의무 조항을 Inventory/Site Master 데이터 기준으로 자동 대사한 참고 지표입니다</div></div>
+      <div><div class="page-title">계약 이행 현황</div><div class="page-subtitle">Sparkoz National Distributor Agreement(2024-05-02) 및 Avidbots International Distributor Agreement(2020-11-01) 원문상 재고·판매 의무 조항을 보유 재고/계약 현장 데이터 기준으로 자동 대사한 참고 지표입니다</div></div>
     </div>
     <div class="as-hint" style="margin-bottom:16px;">
       <span class="as-hint-icon"><svg class='ic'><use href='#i-bulb'/></svg></span>
@@ -8539,7 +8542,7 @@ function renderCompliance(){
           <div class="mc-field"><span class="mc-label">Schedule A 연도별 목표 대수</span><span class="mc-val">${av.revenue.beyondSchedule?`<span class="badge b-ready">3년차 이후 — 계약서 미기재(별도 협의 대상)</span>`:complianceBadge(av.revenue.soldCumulative>=(av.revenue.target||0),`누적 ${av.revenue.soldCumulative}대 / ${av.revenue.targetYear}년차 목표 ${av.revenue.target}대`)}</span></div>
           <div class="mc-field"><span class="mc-label">§10.a 갱신 방식</span><span class="mc-val">해지 통보 없는 한 매년 자동 1년씩 갱신</span></div>
           <div class="mc-field"><span class="mc-label">§10.b 무사유 해지</span><span class="mc-val">상대방에 60일 사전 서면통지 필요</span></div>
-          <div class="mc-field"><span class="mc-label">§1 / §3.a.x 배타적 취급</span><span class="mc-val"><span class="badge b-ready">경쟁 제품 취급 금지 조항 — Site/Inventory 데이터로 자동검증 불가, 별도 확인 필요</span></span></div>
+          <div class="mc-field"><span class="mc-label">§1 / §3.a.x 배타적 취급</span><span class="mc-val"><span class="badge b-ready">경쟁 제품 취급 금지 조항 — Site/보유 재고 데이터로 자동검증 불가, 별도 확인 필요</span></span></div>
         </div>
       </div>
     </div>
@@ -8547,14 +8550,14 @@ function renderCompliance(){
     <div class="card" style="margin-bottom:16px;">
       <div class="card-header">
         <div class="card-title"><svg class='ic'><use href='#i-life-buoy'/></svg> 제품 표준보증(Standard Warranty) 이행 현황</div>
-        <div style="font-size:11.5px;color:var(--ink-5);">Inventory 구매일·보증시작일 기준 실시간 대사 · §3.2.5(Sparkoz)/Avidbots Schedule C 준용 "보증기간 내 부품 무상제공" 의무</div>
+        <div style="font-size:11.5px;color:var(--ink-5);">보유 재고 구매일·보증시작일 기준 실시간 대사 · §3.2.5(Sparkoz)/Avidbots Schedule C 준용 "보증기간 내 부품 무상제공" 의무</div>
       </div>
       <div class="card-body">
         <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:18px;">
           ${kpiHtml(spW.total+"대","SPARKOZ 판매·렌탈 장비","c-blue",`무상 ${spW.free} · 유상 ${spW.paid} · 미확인 ${spW.unknown}`)}
           ${kpiHtml(neoW.total+"대","NEO 판매·렌탈 장비","c-violet",`무상 ${neoW.free} · 유상 ${neoW.paid} · 미확인 ${neoW.unknown}`)}
-          ${kpiHtml(soonAll.length+"건","30일 내 보증만료 임박","c-amber","Inventory 구매일/보증시작일 기준")}
-          ${kpiHtml((spW.unknown+neoW.unknown)+"대","구매일·보증시작일 미입력","c-rose","Inventory에서 입력 시 자동 반영")}
+          ${kpiHtml(soonAll.length+"건","30일 내 보증만료 임박","c-amber","보유 재고 구매일/보증시작일 기준")}
+          ${kpiHtml((spW.unknown+neoW.unknown)+"대","구매일·보증시작일 미입력","c-rose","보유 재고에서 입력 시 자동 반영")}
         </div>
         <div class="tbl-wrap" style="margin-bottom:16px;"><table class="tbl">
           <thead><tr><th>브랜드/모델</th><th>대수</th><th>무상(보증중)</th><th>유상(만료)</th><th>미확인</th></tr></thead>
@@ -8570,7 +8573,7 @@ function renderCompliance(){
             <thead><tr><th>브랜드</th><th>모델</th><th>시리얼</th><th>배정현장</th><th>사유</th></tr></thead>
             <tbody>${mismatchAll.map(x=>`<tr><td>${esc(x.brand)}</td><td>${esc(x.model)||"-"}</td><td style="font-family:monospace;">${esc(x.serial)||"-"}</td><td>${esc(x.siteName)||"-"}</td><td style="color:#b91c1c;">${esc(x.reason)}</td></tr>`).join("")}</tbody>
           </table></div>
-          <div style="font-size:11px;color:#b91c1c;margin-top:6px;">※ Inventory에서 해당 장비의 브랜드·모델을 실제 제품과 일치하도록 수정하면 표준보증 기간이 올바른 브랜드 기준(NEO 12개월 / SPARKOZ TN70·TN10 18개월)으로 재계산됩니다.</div>
+          <div style="font-size:11px;color:#b91c1c;margin-top:6px;">※ 보유 재고에서 해당 장비의 브랜드·모델을 실제 제품과 일치하도록 수정하면 표준보증 기간이 올바른 브랜드 기준(NEO 12개월 / SPARKOZ TN70·TN10 18개월)으로 재계산됩니다.</div>
         </div>`:""}
         ${soonAll.length?`<div class="tbl-wrap" style="margin-bottom:4px;"><table class="tbl">
           <thead><tr><th>브랜드</th><th>모델</th><th>시리얼</th><th>배정현장</th><th>만료(예정)일</th><th>잔여일</th></tr></thead>
@@ -8585,12 +8588,12 @@ function renderCompliance(){
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>브랜드/모델</th><th>표준 보증</th><th>연장보증</th><th>보증 시작 기준</th></tr></thead>
           <tbody>
-            <tr><td style="font-weight:600;">SPARKOZ TN70 계열</td><td>18개월 또는 2,500시간 중 먼저 도래</td><td>최대 5년 또는 6,000시간(제품 동시구매 조건)</td><td rowspan="2">판매·임대 개시일(증빙, Inventory 보증시작일) 기준. 증빙 없으면 구매일(제조사 출고 근사)+6개월을 시작일로 간주하며, 표준보증 만료일은 구매일로부터 24개월을 초과하지 않음(§2.3)</td></tr>
+            <tr><td style="font-weight:600;">SPARKOZ TN70 계열</td><td>18개월 또는 2,500시간 중 먼저 도래</td><td>최대 5년 또는 6,000시간(제품 동시구매 조건)</td><td rowspan="2">판매·임대 개시일(증빙, 보유 재고 보증시작일) 기준. 증빙 없으면 구매일(제조사 출고 근사)+6개월을 시작일로 간주하며, 표준보증 만료일은 구매일로부터 24개월을 초과하지 않음(§2.3)</td></tr>
             <tr><td style="font-weight:600;">SPARKOZ TN10 계열</td><td>18개월 또는 2,000시간 중 먼저 도래</td><td>최대 3년 또는 3,500시간(제품 동시구매 조건)</td></tr>
-            <tr><td style="font-weight:600;">NEO(Avidbots) 전 모델</td><td>1년 또는 2,000시간 중 먼저 도래</td><td>해당 조항 없음</td><td>판매·임대 개시일(증빙, Inventory 보증시작일) 기준. 증빙 없으면 구매일(제조사 출고 근사)+6개월을 시작일로 간주하며, 표준보증 만료일은 구매일로부터 24개월을 초과하지 않음(Sparkoz §2.3 기준 준용, Avidbots Schedule C §1)</td></tr>
+            <tr><td style="font-weight:600;">NEO(Avidbots) 전 모델</td><td>1년 또는 2,000시간 중 먼저 도래</td><td>해당 조항 없음</td><td>판매·임대 개시일(증빙, 보유 재고 보증시작일) 기준. 증빙 없으면 구매일(제조사 출고 근사)+6개월을 시작일로 간주하며, 표준보증 만료일은 구매일로부터 24개월을 초과하지 않음(Sparkoz §2.3 기준 준용, Avidbots Schedule C §1)</td></tr>
           </tbody>
         </table></div>
-        <div style="font-size:11px;color:#999;margin-top:8px;">※ Sparkoz "Robot Warranty and Service Policy" V3.0(2026-03-01) 및 Avidbots Schedule C 원문 기준이며, 실제 보증 인정 여부는 제조사 확인을 최종 기준으로 합니다. 위 실시간 집계(상단)는 Inventory에 등록된 <strong>판매·렌탈</strong> 상태 장비만을 대상으로 하며(데모·재고 보관분 제외), 구매일·보증시작일 미입력 장비는 "미확인"으로 별도 집계되어 보증 조건 산정에서 제외됩니다.</div>
+        <div style="font-size:11px;color:#999;margin-top:8px;">※ Sparkoz "Robot Warranty and Service Policy" V3.0(2026-03-01) 및 Avidbots Schedule C 원문 기준이며, 실제 보증 인정 여부는 제조사 확인을 최종 기준으로 합니다. 위 실시간 집계(상단)는 보유 재고에 등록된 <strong>판매·렌탈</strong> 상태 장비만을 대상으로 하며(데모·재고 보관분 제외), 구매일·보증시작일 미입력 장비는 "미확인"으로 별도 집계되어 보증 조건 산정에서 제외됩니다.</div>
       </div>
     </div>`;
 }
@@ -8645,7 +8648,7 @@ function computeReportStats(pmName,wi){
     return db_-da;
   });
 
-  /* ── Inventory 재고 "수리 관리"에 기록된 고장/증상 내용을 담당자(기술자) 기준으로
+  /* ── 보유 재고 재고 "수리 관리"에 기록된 고장/증상 내용을 담당자(기술자) 기준으로
      자동 집계한다 — 접수 시 재입력할 필요 없이 재고 수리 이력에서 바로 끌어온다.
      이번 주에 "접수(openDate)"되었거나 "완료(closeDate)"된 건을 모두 포함한다. */
   const repairsThisWeek=[];
@@ -8865,7 +8868,7 @@ function _buildReportHTML(reportDoc,pmName,wi,stats){
       <thead><tr><th style="width:30px;">No</th><th style="min-width:80px;">현장명</th><th style="text-align:left;min-width:110px;">증상/내용</th><th style="width:50px;">상태</th><th style="width:70px;">방문일</th><th style="text-align:left;min-width:120px;">원인분석</th><th style="text-align:left;min-width:120px;">조치사항</th></tr></thead>
       <tbody>${actRows}</tbody>
     </table></div>
-    <div class="qdoc-section-title">■ 금주 수리 처리 현황 (Inventory 연동 · 고장/증상 자동 기록)</div>
+    <div class="qdoc-section-title">■ 금주 수리 처리 현황 (보유 재고 연동 · 고장/증상 자동 기록)</div>
     <div class="qdoc-table-wrap"><table class="qdoc-items-table" style="margin-bottom:14px;">
       <thead><tr><th style="width:30px;">No</th><th style="min-width:80px;">장비(모델·S/N)</th><th style="width:50px;">상태</th><th style="text-align:left;min-width:110px;">고장/증상 내용</th><th style="width:70px;">원인구분</th><th style="text-align:left;min-width:120px;">조치내용</th></tr></thead>
       <tbody>${repairRows}</tbody>
@@ -9005,7 +9008,7 @@ window._exportReportExcel=function(){
       });
     });
     const s3b=[
-      ["Inventory 수리 관리 연동 - 고장/증상 내용 (자동 기록)"],
+      ["보유 재고 수리 관리 연동 - 고장/증상 내용 (자동 기록)"],
       [`보고 기간: ${wi.label}`],
       [],
       ["담당자","장비(모델·S/N)","브랜드","상태","원인구분","고장/증상 내용","조치내용","접수일","완료일","수리비용(원)"],
@@ -9076,7 +9079,7 @@ function renderReport(){
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title"><svg class='ic'><use href='#i-tool'/></svg> 금주 수리 처리 현황 (Inventory 연동 · 고장/증상 자동 기록)</div>
+        <div class="card-title"><svg class='ic'><use href='#i-tool'/></svg> 금주 수리 처리 현황 (보유 재고 연동 · 고장/증상 자동 기록)</div>
         <div style="font-size:11.5px;color:var(--ink-5);">${esc(reportPM)} 담당 · ${stats.repairsThisWeek.length}건</div>
       </div>
       <div class="card-body card-body-flush">
@@ -9109,7 +9112,7 @@ function renderReport(){
             </div>
           </div>
         </div>`).join("")}</div>`
-        :`${empty("<svg class='ic'><use href='#i-tool'/></svg>","해당 주간 수리 이력이 없습니다","Inventory > 수리 관리에서 접수하면 이곳에 자동으로 표시됩니다")}`}
+        :`${empty("<svg class='ic'><use href='#i-tool'/></svg>","해당 주간 수리 이력이 없습니다","보유 재고 > 수리 관리에서 접수하면 이곳에 자동으로 표시됩니다")}`}
       </div>
     </div>
 
@@ -9278,8 +9281,8 @@ function renderDashboard(){
       ${visitToday.map(t=>`<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:3px;"><span class="dot dot-red"></span> <strong>오늘</strong> · ${esc(t.siteName)} ${esc(t.visitTime||"")} — ${esc(t.actionType||"방문")}</div>`).join("")}
       ${visitSoon.map(t=>`<div style="font-size:12.5px;color:var(--ink-4);margin-bottom:3px;"><span class="dot dot-yellow"></span> D-${calcDday(t.visitDate)} · ${esc(t.siteName)} ${esc(t.visitDate)} — ${esc(t.actionType||"방문")}</div>`).join("")}
     </div>`:""}
-    ${asStats.soon>0?`<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:var(--r-lg);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;font-size:13px;color:#92400e;cursor:pointer;" onclick="navigate('site')"><span style="font-size:18px;"><svg class='ic'><use href='#i-clock'/></svg></span><span>무상 AS 만료 임박 현장 <strong>${asStats.soon}건</strong> — Site Master에서 확인</span></div>`:""}
-    ${repairCount>0?`<div style="background:var(--rose-lt);border:1px solid rgba(225,29,72,.18);border-radius:var(--r-lg);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--rose);cursor:pointer;" onclick="navigate('inventory')"><span style="font-size:18px;"><svg class='ic'><use href='#i-tool'/></svg></span><span>수리 중인 재고 장비 <strong>${repairCount}건</strong> — Inventory에서 확인</span></div>`:""}
+    ${asStats.soon>0?`<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:var(--r-lg);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;font-size:13px;color:#92400e;cursor:pointer;" onclick="navigate('site')"><span style="font-size:18px;"><svg class='ic'><use href='#i-clock'/></svg></span><span>무상 AS 만료 임박 현장 <strong>${asStats.soon}건</strong> — 계약 현장에서 확인</span></div>`:""}
+    ${repairCount>0?`<div style="background:var(--rose-lt);border:1px solid rgba(225,29,72,.18);border-radius:var(--r-lg);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--rose);cursor:pointer;" onclick="navigate('inventory')"><span style="font-size:18px;"><svg class='ic'><use href='#i-tool'/></svg></span><span>수리 중인 재고 장비 <strong>${repairCount}건</strong> — 보유 재고에서 확인</span></div>`:""}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;" id="dashGrid">
       <div class="card" style="margin:0;">
         <div class="card-header"><div class="card-title">최근 접수</div><button class="btn btn-ghost btn-sm" onclick="navigate('project')">전체 보기 →</button></div>
@@ -9345,7 +9348,7 @@ function renderSurvey(){
       <div><div class="page-title">현장 답사 체크리스트</div><div class="page-subtitle">산업용 청소로봇(TN70) 투입 가능 여부를 판단하는 현장 답사용 적합성 평가 도구입니다</div></div>
       <div class="page-actions"><button class="btn btn-primary" onclick="window._openSurveyForm()">+ 새 체크리스트 작성</button></div>
     </div>
-    ${!site.length?`<div class="no-sites"><svg class='ic'><use href='#i-alert'/></svg> Site 메뉴에서 먼저 현장을 등록해두면 프로젝트명·주소를 빠르게 불러올 수 있습니다.</div>`:""}
+    ${!site.length?`<div class="no-sites"><svg class='ic'><use href='#i-alert'/></svg> 계약 현장 메뉴에서 먼저 현장을 등록해두면 프로젝트명·주소를 빠르게 불러올 수 있습니다.</div>`:""}
     ${!list.length?`<div class="card"><div class="card-body">${empty("<svg class='ic'><use href='#i-clipboard'/></svg>","작성된 체크리스트가 없습니다","+ 새 체크리스트 작성 버튼으로 현장 답사 결과를 기록해보세요")}</div></div>`:`
     <div class="card">
       <div class="card-header"><div class="card-title">체크리스트 목록 (${list.length}건)</div></div>
@@ -10914,13 +10917,13 @@ function _lgStatsHTML(st){
 
 const PAGES={
   dashboard:{fn:renderDashboard,label:"Dashboard"},
-  site:{fn:renderSite,label:"Site Master"},
+  site:{fn:renderSite,label:"계약 현장"},
   sitemargin:{fn:renderSiteMargin,label:"현장별 마진율"},
-  project:{fn:renderProject,label:"Project"},
+  project:{fn:renderProject,label:"A/S 접수 현황"},
   survey:{fn:renderSurvey,label:"현장 답사 체크리스트"},
-  inventory:{fn:renderInventory,label:"Inventory"},
+  inventory:{fn:renderInventory,label:"보유 재고"},
   errorcode:{fn:renderErrorCode,label:"오류코드 가이드"},
-  support:{fn:renderSupport,label:"기술지원"},
+  support:{fn:renderSupport,label:"기타 사항"},
   statistics:{fn:renderStatistics,label:"Statistics"},
   profitability:{fn:renderProfitability,label:"수익성 분석"},
   compliance:{fn:renderCompliance,label:"계약 이행 현황"},
